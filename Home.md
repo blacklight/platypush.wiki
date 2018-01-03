@@ -13,6 +13,7 @@ Its development is mainly driven by the necessity of a lightweight infrastructur
 * [Architecture](#architecture)
 * [Installation](#installation)
 * [Configuration](configuration)
+* [Shell interface](shell-interface)
 
 # Architecture
 
