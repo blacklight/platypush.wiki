@@ -1,5 +1,3 @@
-# Shell interface
-
 `platypush` installs `pusher`, a command-line tool to send PushBullet messages to the connected devices in the format used by platypush.
 
 Some examples:
