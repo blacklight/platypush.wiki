@@ -14,8 +14,8 @@ Its development is mainly driven by the necessity of a lightweight infrastructur
 * [Installation](#installation)
 * [Configuration](configuration)
 * [Shell interface](shell-interface)
-* [Writing your plugins](writing-your-plugins)
-* [Writing your backends](writing-your-backends)
+* [Writing your plugins](writing-your-own-plugins)
+* [Writing your backends](writing-your-own-backends)
 
 # Architecture
 
