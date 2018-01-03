@@ -1,5 +1,3 @@
-# Configuration
-
 * [Backends](#backends)
     * [PushBullet](#pushbullet-configuration)
     * [Apache Kafka](#apache-kafka-configuration)
