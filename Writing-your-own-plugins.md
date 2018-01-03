@@ -1,6 +1,3 @@
-Writing your plugins
---------------------
-
 Writing your own `platypush` plugin, that would execute your own custom logic whenever a bullet with your plugin name is received, is a very simple task.
 
 1. Create your plugin directory under `platypush/plugins` (e.g. `light/batsignal`).
