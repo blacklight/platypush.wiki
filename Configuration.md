@@ -222,10 +222,32 @@ event.hook.TellMeTheWeather:
 
 ### Procedures
 
-Procedures are sequences of actions that will be executed in parallel or in series (*TODO*) by Platypush. Useful to refactor sequences of repeated actions in your requests or event hooks. Their configuration names start with `procedure.`.
+Procedures are lists of actions that will be executed by Platypush.
+
+A procedure can be run:
+
+* _synchronously_ (configuration name starting with `procedure.sync.`). The actions will be executed sequentially. The return value from the previous action can be used in the next action as well - just prefix the attribute name you want to reuse with `$`. The response of the last action will be returned to the requester through the bus.
 
 ```yaml
-procedure.at_home:
+procedure.sync.say_temperature:
+    -
+        action: http.request.get
+        args:
+            url: https://your-weather-channel.com/api/temperature
+            headers:
+                X-Auth-Token: TOKEN
+            params:
+                location: your_location  # Example JSON response: {"temperature":"12.0", "location":"Amsterdam"}
+    -
+        action: tts.say
+        args:
+            phrase: The temperature in $location is $temperature
+```
+
+* _asynchronously_ (configuration name starting with `procedure.async.`). The actions will be executed in parallel, and the context from the response of the previous action cannot be used. Useful if you need to run a set of independent task and you want to optimize the execution time.
+
+```yaml
+procedure.async.at_home:
     -
         action: tts.say
         args:
