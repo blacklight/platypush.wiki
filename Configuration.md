@@ -24,7 +24,44 @@ Each target device is identified by a unique device_id in the messages sent over
 
 ### Backends
 
-Platypush comes by default with a [PushBullet](https://www.pushbullet.com/) backend, an [Apache Kafka](https://kafka.apache.org/) backend, and a (quite unstable) local backend based on fifos. Backend configurations start with `backend.` in the `config.yaml`.
+Platypush comes by default with an HTTP service as a backend, a [PushBullet](https://www.pushbullet.com/) backend, an [Apache Kafka](https://kafka.apache.org/) backend, and a (quite unstable) local backend based on fifos. Backend configurations start with `backend.` in the `config.yaml`.
+
+#### HTTP service configuration
+
+You can configure Platypush to receive requests and send responses leveraging the internal HTTP service based on [Flask](http://flask.pocoo.org/).
+
+Sample configuration:
+
+```yaml
+backend.http:
+    port: 8008
+    token: YOUR_TOKEN  # Any randomly generated token or passphrase used to authenticate your requests
+```
+
+Start your Platypush server:
+
+```shell
+python -m platypush
+```
+
+Send requests:
+
+```shell
+curl -XPOST -d "token=YOUR_TOKEN" -d 'msg={"type":"request","target":"volta","action":"shell.exec", "args": {"cmd":"echo ping"}}' http://localhost:8008 | jq
+```
+
+```json
+{
+  "id": null,
+  "type": "response",
+  "target": null,
+  "origin": null,
+  "response": {
+    "output": "ping\n",
+    "errors": []
+  }
+}
+```
 
 #### PushBullet configuration
 
@@ -160,6 +197,28 @@ tts:
 #### Shell plugin
 
 You can also run custom shell commands on the target machine through the `shell` plugin, that requires (for now) no configuration.
+
+#### HTTP requests plugin
+
+You can programmatically send HTTP requests in your event hooks and procedures through the `http.request` plugin.
+
+Example:
+
+```yaml
+event.hook.TellMeTheWeather:
+    if:
+        type: platypush.message.event.assistant.SpeechRecognizedEvent
+        phrase: tell me the weather
+    then:
+        -
+            action: http.request.get
+            args:
+                url: https://your-weather-provider.com/api/weather
+                params:
+                    - latlng: 0.0,0.0
+                headers:
+                    - X-Auth-Token: YOUR_TOKEN
+```
 
 ### Procedures
 
