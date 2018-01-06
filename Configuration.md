@@ -220,6 +220,41 @@ event.hook.TellMeTheWeather:
                     - X-Auth-Token: YOUR_TOKEN
 ```
 
+#### Database plugin
+
+You can use Platypush to programmatically insert, update, delete or select database records in your requests, procedures or event hooks. [SQLAlchemy](https://www.sqlalchemy.org/) is used as a backend, therefore Platypush support any engine schema natively supported by SQLAlchemy (SQLite, PostgreSQL, MySQL, Oracle...).
+
+Configuration:
+
+```yaml
+db:
+    engine:  sqlite:////home/user/temperature.db  # (Optional) default engine; can still be overridden in your db calls
+```
+
+```yaml
+procedure.sync.log_temperature:
+    -
+        action: http.request.get
+        args:
+            url: http://your-local-server/api/sensors/temperature  # Example JSON output: {"temperature":"21.0"}
+    -
+        action: db.insert
+        # engine: mysql://....  # Optionally, you can override the default engine to point to another db
+        table: apartment_stats_temp
+        records:
+            -
+                temperature: $temperature
+```
+
+Or, if you want to select from a table (returns a list of dictionaries):
+
+```shell
+curl -XPOST -d 'msg={"type":"request","target":"hostname","action":"db.select", "args": {"query":"select * from temperature", "engine":"sqlite:////home/user/temperature.db"}}' http://hostname:8008
+```
+```json
+{"id": null, "type": "response", "target": null, "origin": null, "response": {"output": [{"id": 1, "temperature": "21.0","created_at":"<timestamp>"}], "errors": []}}
+```
+
 ### Procedures
 
 Procedures are lists of actions that will be executed by Platypush.
