@@ -18,15 +18,15 @@ Copy `/etc/platypush/config.example.yaml` to `/etc/platypush/config.yaml` (syste
 
 Some configuration snippets:
 
-### device_id
+# device_id
 
 Each target device is identified by a unique device_id in the messages sent over your account. The device_id is the hostname by default, unless a different value is set in config.yaml at the root level.
 
-### Backends
+# Backends
 
 Platypush comes by default with an HTTP service as a backend, a [PushBullet](https://www.pushbullet.com/) backend, an [Apache Kafka](https://kafka.apache.org/) backend, and a (quite unstable) local backend based on fifos. Backend configurations start with `backend.` in the `config.yaml`.
 
-#### HTTP service configuration
+## HTTP service configuration
 
 You can configure Platypush to receive requests and send responses leveraging the internal HTTP service based on [Flask](http://flask.pocoo.org/).
 
@@ -63,7 +63,7 @@ curl -XPOST -d "token=YOUR_TOKEN" -d 'msg={"type":"request","target":"volta","ac
 }
 ```
 
-#### PushBullet configuration
+## PushBullet configuration
 
 You will need:
 
@@ -76,7 +76,7 @@ backend.pushbullet:
     device: platypush
 ```
 
-#### Apache Kafka configuration
+## Apache Kafka configuration
 
 This would be a sample snippet for an Apache Kafka configuration:
 
@@ -89,7 +89,7 @@ backend.kafka:
 
 Note: specifying `pusher: True` on a backend configuration means that that backend will be the default one used to deliver requests or events to other nodes through the `pusher` script, if no `--backend` option is passed.
 
-#### Local backend configuration
+## Local backend configuration
 
 ```yaml
 backend.local:
@@ -97,7 +97,7 @@ backend.local:
     response_fifo: /tmp/platypush-responses.fifo
 ```
 
-#### Google Assistant configuration
+## Google Assistant configuration
 
 Follow the steps on the [Google Assistant SDK](https://github.com/googlesamples/assistant-sdk-python/tree/master/google-assistant-sdk) page and get the assistant sample running on your machine.
 
@@ -108,7 +108,7 @@ backend.assistant.google:
     disabled: False
 ```
 
-#### Flic buttons configuration
+## Flic buttons configuration
 
 [Flic buttons](https://flic.io/) are a quite cool and useful accessory. You can pair them with your phone over Bluetooth and they can trigger anything on your device - play music on Spotify, start a timer, trigger a Tasker task, snooze alarms, trigger fake phone calls...
 
@@ -124,11 +124,11 @@ backend.button.flic:
 
 By the way, the Flic app only supports a maximum of three events per button - short press, long press and double press. With the Platypush plugin you can trigger countless actions by configuring multiple combinations of short and long presses - provided that you can remember them.
 
-### Plugins
+# Plugins
 
 A couple of plugins are available out of the box with platypush under `plugins/`. Some of them may require extras Python or system dependencies. Some of the available plugins include:
 
-#### MPD/Mopidy support
+## MPD/Mopidy support
 
 [MPD](https://musicpd.org/) is an application that allows to manage and play your music collection through a scalable client/server model. You can have your server running on a machine with a hard drive stuffed with mp3s, and access your collection from anywhere using a big family of compatible command line, graphical, web or mobile clients. [Mopidy](https://www.mopidy.com/) is an evolution of MPD that allows you to access music content from multiple sources through a wide set of plugins - e.g. Spotify, SoundCloud, Deezer, Pandora, TuneIn, Google Music.
 
@@ -142,7 +142,7 @@ music.mpd:
     port: 6600
 ```
 
-#### Video and media support
+## Video and media support
 
 Platypush comes with support for video media, including YouTube, local media and torrents (requires [torrentcast](https://www.npmjs.com/package/torrentcast)). It's quite handy to turn a RaspberryPi into a full-blown media server or a Chromecast on steroids, voice controls included.
 
@@ -158,7 +158,7 @@ video.torrentcast:
     port: 9090
 ```
 
-#### Philips Hue lights support
+## Philips Hue lights support
 
 Control your [Philips Hue](https://www2.meethue.com/en-us) lights with custom requests and events triggered by your devices.
 
@@ -179,13 +179,13 @@ light.hue:
         - Kitchen
 ```
 
-#### Belkin WeMo Switch
+## Belkin WeMo Switch
 
 The [WeMo Switch](http://www.belkin.com/us/p/P-F7C027/) is smart Wi-Fi controlled switch that can automate the control of any electric appliance - fridges, lights, coffee machines...
 
 The Platypush plugin requires `ouimeaux` and will work with no configuration needed.
 
-#### Text-to-Speech support
+## Text-to-Speech support
 
 If `mplayer` is installed, you can trigger a machine to say custom phrases in any language through the `tts` plugin. Quite cool if you want to let your RaspberryPi to automatically read you out loud the news or when you get a notification on your phone.
 
@@ -194,11 +194,15 @@ tts:
     lang: en-gb  # Default language
 ```
 
-#### Shell plugin
+## Shell plugin
 
-You can also run custom shell commands on the target machine through the `shell` plugin, that requires (for now) no configuration.
+You can also run custom shell commands on the target machine through the `shell` plugin, that requires no configuration. Example of remote execution through the `pusher` script:
 
-#### HTTP requests plugin
+```shell
+pusher --target hostname --action shell.exec --cmd "uname -a"
+```
+
+## HTTP requests plugin
 
 You can programmatically send HTTP requests in your event hooks and procedures through the `http.request` plugin.
 
@@ -220,7 +224,7 @@ event.hook.TellMeTheWeather:
                     - X-Auth-Token: YOUR_TOKEN
 ```
 
-#### Database plugin
+## Database plugin
 
 You can use Platypush to programmatically insert, update, delete or select database records in your requests, procedures or event hooks. [SQLAlchemy](https://www.sqlalchemy.org/) is used as a backend, therefore Platypush support any engine schema natively supported by SQLAlchemy (SQLite, PostgreSQL, MySQL, Oracle...).
 
@@ -255,7 +259,7 @@ curl -XPOST -d 'msg={"type":"request","target":"hostname","action":"db.select", 
 {"id": null, "type": "response", "target": null, "origin": null, "response": {"output": [{"id": 1, "temperature": "21.0","created_at":"<timestamp>"}], "errors": []}}
 ```
 
-### Procedures
+# Procedures
 
 Procedures are lists of actions that will be executed by Platypush.
 
@@ -303,9 +307,9 @@ procedure.async.at_home:
             cmd: './bin/sensors_report.sh'
 ```
 
-### Event Hooks
+# Event Hooks
 
-Event hooks are one of the most powerful features of Platypush. They are the equivalent of a profile in Tasker, or a recipe in IFTTT. They link events received on the main bus to actions that can be triggered on the local or on a remote node. Events will usually be ignored unless you configured a hook for handling them. Their configuration names start with `event.hook.`.
+Event hooks are one of the most powerful features of Platypush. They are the equivalent of a profile in Tasker, or a recipe in IFTTT. They link events received on the main bus to actions that can be triggered on the local or on a remote node. Events will usually be ignored unless you configured a hook for handling them. Their configuration names start with `event.hook.`, the condition expressed in the `if` section and the actions to execute in the `then` section. `then` can include either a single action or a list of actions. Note that the actions will be executed in parallel and therefore the context of the previously run action is not available - run a synchronous procedure in the `then` section if you want to execute multiple actions in sequence.
 
 Some examples:
 
@@ -355,4 +359,33 @@ event.hook.NextSongFlicButton:
         # Or procedures
         -
             action: procedure.your_proc
+```
+
+# Mobile notification mirroring
+
+If you enable the PushBullet backend and [notification mirroring](https://docs.pushbullet.com/#mirrored-notifications) on your Android or iOS device, the PushBullet backend will be able to post events to Platypush if you receive notifications on your mobile, and you can react on those. You can for instance configure Platypush to log specific Whatsapp messages on a local db, read out the headlines of your favourite news app when you receive a push, connect custom Tasker events through [AutoNotification](https://play.google.com/store/apps/details?id=com.joaomgcd.autonotification&hl=en), mirror the notifications on a display connected to a RaspberryPi, and so on.
+
+Example configuration that logs all the notifications mirrored from your device on a MySQL database:
+
+```yaml
+event.hook.OnMobileNotification:
+    if:
+        type: platypush.message.event.pushbullet.PushbulletEvent
+        push_type: mirror
+    then:
+        -
+            action: db.insert
+            args:
+                engine: mysql+mysqlconnector://user:password@localhost/notifications
+                encoding: utf-8
+                table: notifications
+                records:
+                    -
+                        source_device_id: $source_device_iden
+                        source_user_id: $source_user_iden
+                        package_name: $package_name
+                        application_name: $application_name
+                        title: $title
+                        body: $body
+                        icon: $icon
 ```
