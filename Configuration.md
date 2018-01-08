@@ -240,14 +240,14 @@ procedure.sync.log_temperature:
     -
         action: http.request.get
         args:
-            url: http://your-local-server/api/sensors/temperature  # Example JSON output: {"temperature":"21.0"}
+            url: http://your-local-server/api/sensors/temperature  # Example JSON output: {"temperature":21.0}
     -
         action: db.insert
         # engine: mysql://....  # Optionally, you can override the default engine to point to another db
         table: apartment_stats_temp
         records:
             -
-                temperature: $temperature
+                temperature: ${temperature}
 ```
 
 Or, if you want to select from a table (returns a list of dictionaries):
@@ -265,22 +265,40 @@ Procedures are lists of actions that will be executed by Platypush.
 
 A procedure can be run:
 
-* _synchronously_ (configuration name starting with `procedure.sync.`). The actions will be executed sequentially. The return value from the previous action can be used in the next action as well - just prefix the attribute name you want to reuse with `$`. The response of the last action will be returned to the requester through the bus.
+* _synchronously_ (configuration name starting with `procedure.sync.`). The actions will be executed sequentially. The return values from the previous actions can be used in the following actions as well. `output` and `errors` are special variables that will contain the output and the errors of the previous action, and the attributes of the previous responses (also JSON strings) can be accessible directly by name. Just include the context expression in `${...}`. You can also inspect the context in case of nested JSON values or transform the values through Python string functions - the expression will be eval'd by the interpreter.
 
 ```yaml
 procedure.sync.say_temperature:
     -
         action: http.request.get
         args:
+            # Example JSON response: {"temperature":12.0, "location":{"city":"Amsterdam", "country":"nl"}}
             url: https://your-weather-channel.com/api/temperature
             headers:
                 X-Auth-Token: TOKEN
-            params:
-                location: your_location  # Example JSON response: {"temperature":"12.0", "location":"Amsterdam"}
     -
         action: tts.say
         args:
-            phrase: The temperature in $location is $temperature
+            phrase: The temperature in ${location['city']} is ${temperature}
+```
+
+`for var in list` syntax loops are also supported if you want to iterate over some returned list and perform actions on each item individually. Two syntaxes are supported: `for` (synchronous execution of the commands, context from the previous responses can be used), and `fork` (asynchronous execution, the actions will be executed in parallel and are assumed to be independent):
+
+```yaml
+procedure.sync.turn_all_lights_on:
+    -
+        action: http.request.get
+        args:
+            # Example JSON response: {"lights": [{"name":"Kitchen"}, {"name":"Living Room"}]}
+            url: https://your-bridge/api/lights
+            headers:
+                X-Auth-Token: TOKEN
+    -
+        fork light in ${lights}:
+            -
+                action: your.lights.plugin.on
+                args:
+                    light: ${light['name']}
 ```
 
 * _asynchronously_ (configuration name starting with `procedure.async.`). The actions will be executed in parallel, and the context from the response of the previous action cannot be used. Useful if you need to run a set of independent task and you want to optimize the execution time.
@@ -329,17 +347,17 @@ event.hook.LightsSceneAssistantCommand:
         type: platypush.message.event.assistant.SpeechRecognizedEvent
         # Note: regex support (still quite experimental though) and support for
         # parsing context variables out of the trigger event, that can be used
-        # in the executed actions. Context variables names start with $
+        # in the executed actions. Context variables names are used as ${...}
         # (escape it with \ if you want to use the literal symbol instead).
         # The context variables already include the variables of the source event,
-        # meaning that you can use $phrase as well in your action for this example.
-        phrase: "set (the)? scene on $name"
+        # meaning that you can use ${phrase} as well in your action for this example.
+        phrase: "set (the)? scene on ${name}"
     then:
         -
             action: light.hue.scene
             args:
-                # If you said "set the scene on sunset", $name=sunset
-                name: $name
+                # If you said "set the scene on sunset", name="sunset"
+                name: ${name}
 
 
 event.hook.NextSongFlicButton:
@@ -381,11 +399,11 @@ event.hook.OnMobileNotification:
                 table: notifications
                 records:
                     -
-                        source_device_id: $source_device_iden
-                        source_user_id: $source_user_iden
-                        package_name: $package_name
-                        application_name: $application_name
-                        title: $title
-                        body: $body
-                        icon: $icon
+                        source_device_id: ${source_device_iden}
+                        source_user_id: ${source_user_iden}
+                        package_name: ${package_name}
+                        application_name: ${application_name}
+                        title: ${title}
+                        body: ${body}
+                        icon: ${icon}
 ```
