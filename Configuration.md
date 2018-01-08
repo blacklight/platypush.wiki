@@ -415,3 +415,15 @@ event.hook.OnMobileNotification:
                         body: ${body}
                         icon: ${icon}
 ```
+
+# Include directive
+
+Your config.yaml file can easily become quite large if you have customized to automate all of your voice assistant, buttons, lights, database and media control events.
+
+To keep the configuration neat and manageable, and/or keep some configuration parts shared among multiple nodes, you may want to use the built-in `include` directive to import some pieces of configuration from other files.
+
+```yaml
+include:
+    - include/backends.yaml
+    - include/assistant_common.yaml
+```
