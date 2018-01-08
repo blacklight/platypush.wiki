@@ -265,7 +265,11 @@ Procedures are lists of actions that will be executed by Platypush.
 
 A procedure can be run:
 
-* _synchronously_ (configuration name starting with `procedure.sync.`). The actions will be executed sequentially. The return values from the previous actions can be used in the following actions as well. `output` and `errors` are special variables that will contain the output and the errors of the previous action, and the attributes of the previous responses (also JSON strings) can be accessible directly by name. Just include the context expression in `${...}`. You can also inspect the context in case of nested JSON values or transform the values through Python string functions - the expression will be eval'd by the interpreter.
+## Synchronously
+
+Configuration name starting with `procedure.sync.`.
+
+The actions will be executed sequentially. The return values from the previous actions can be used in the following actions as well. `output` and `errors` are special variables that will contain the output and the errors of the previous action, and the attributes of the previous responses (also JSON strings) can be accessible directly by name. Just include the context expression in `${...}`. You can also inspect the context in case of nested JSON values or transform the values through Python string functions - the expression will be eval'd by the interpreter.
 
 ```yaml
 procedure.sync.say_temperature:
@@ -301,7 +305,11 @@ procedure.sync.turn_all_lights_on:
                     light: ${light['name']}
 ```
 
-* _asynchronously_ (configuration name starting with `procedure.async.`). The actions will be executed in parallel, and the context from the response of the previous action cannot be used. Useful if you need to run a set of independent task and you want to optimize the execution time.
+## Asynchronously
+
+Configuration name starting with `procedure.async.`.
+
+The actions will be executed in parallel, and the context from the response of the previous action cannot be used. Useful if you need to run a set of independent task and you want to optimize the execution time.
 
 ```yaml
 procedure.async.at_home:
