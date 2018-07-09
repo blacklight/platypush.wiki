@@ -46,5 +46,5 @@ After configuring the server, start it by simply running `platypush`, `python -m
 
 **NOTE**: Platypush is only compatible with Python 3 and higher.
 
-After installing the application, you're ready to [start configuring it](configuration) according to your needs.
+After installing the application, you're ready to [start configuring it](quickstart) according to your needs.
 
