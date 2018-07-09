@@ -26,6 +26,8 @@ The base components are:
     * A _condition_, which can be fuzzly compared against an event. The matching logic will also return a _match score_ if the condition is met. The score is a function of the number of atomic matches (string tokens, scalars, key-values etc.) in the condition that are satisfied by a certain event. If multiple hooks are satisfied by a certain event, the algorithm will only run the ones with the highest score.
     * One or more _actions_ to be executed in case of event match (e.g. "turn on the lights", "send a Messenger message to my s.o.", "turn on the heating", "play the radio" etc.)
 
+Check [our documentation](https://platypush.readthedocs.io/en/latest/events.html) for a complete reference of the available events.
+
 # Installation
 
 ```shell

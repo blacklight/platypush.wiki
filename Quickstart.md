@@ -1,5 +1,8 @@
 * [Quick start](#quick-start)
 * [Procedures](#procedures)
+    * [For loops](#for-loops)
+    * [If conditions](#if-conditions)
+
 * [Backends](#backends)
     * [HTTP service configuration](#http-service-configuration)
     * [PushBullet](#pushbullet-configuration)
@@ -180,7 +183,7 @@ Note how the example above uses another plugin - `shell.exec` to run a shell com
 
 Also, please note that the actions executed in an event hook will be executed in parallel. If you want to execute action synchronously, consider wrapping them into a synchronous _procedure_.
 
-Congratulation, you've set up your first rule! Check out the [plugins documentation](https://platypush.readthedocs.io/en/latest/plugins.html) and the [backends documentation](https://platypush.readthedocs.io/en/latest/backends.html) for the list of supported plugins and backends (_documentation for events coming soon_).
+Congratulation, you've set up your first rule! Check out the [plugins documentation](https://platypush.readthedocs.io/en/latest/plugins.html), the [backends documentation](https://platypush.readthedocs.io/en/latest/backends.html) and the [events documentation](https://platypush.readthedocs.io/en/latest/events.html) for the list of supported plugins, backends and events.
 
 # Procedures
 
@@ -286,6 +289,11 @@ procedure.sync.LogHourlyForecast:
                 phrase: The weather is good outside
 ```
 
+You've now got all the basic ingredients to configure your own plugins and write you own rules. You can proceed looking at some examples with the available:
+
+* [Plugins](plugins)
+* [Backends](backends)
+
 # Backends
 
 Backend configurations start with `backend.` in the `config.yaml`.
@@ -354,141 +362,6 @@ backend.button.flic:
 ```
 
 By the way, the Flic app only supports a maximum of three events per button - short press, long press and double press. With the Platypush plugin you can trigger countless actions by configuring multiple combinations of short and long presses - provided that you can remember them.
-
-# Plugins
-
-A couple of plugins are available out of the box with platypush under `plugins/`. Some of them may require extras Python or system dependencies. Some of the available plugins include:
-
-## MPD/Mopidy support
-
-[MPD](https://musicpd.org/) is an application that allows to manage and play your music collection through a scalable client/server model. You can have your server running on a machine with a hard drive stuffed with mp3s, and access your collection from anywhere using a big family of compatible command line, graphical, web or mobile clients. [Mopidy](https://www.mopidy.com/) is an evolution of MPD that allows you to access music content from multiple sources through a wide set of plugins - e.g. Spotify, SoundCloud, Deezer, Pandora, TuneIn, Google Music.
-
-Platypush can be a client for your MPD/Mopidy music server, allowing you to search for music, control your queue and the playback upon requests or events.
-
-Configuration:
-
-```yaml
-music.mpd:
-    host: localhost
-    port: 6600
-```
-
-## Video and media support
-
-Platypush comes with support for video media, including YouTube, local media and torrents (requires [torrentcast](https://www.npmjs.com/package/torrentcast)). It's quite handy to turn a RaspberryPi into a full-blown media server or a Chromecast on steroids, voice controls included.
-
-```yaml
-video.omxplayer:
-    args:
-        - -o
-        - alsa  # or hdmi
-        # ... any other default options for OMXPlayer
-
-video.torrentcast:
-    server: localhost
-    port: 9090
-```
-
-## Philips Hue lights support
-
-Control your [Philips Hue](https://www2.meethue.com/en-us) lights with custom requests and events triggered by your devices.
-
-```yaml
-light.hue:
-    bridge: bridge_name_or_ip
-    # If no lights or groups to actions are specified in
-    # the action or in the default configuration, all the
-    # lights will be targeted.
-
-    lights:
-        - Hall
-        - Living Room Left
-        - Living Room Right
-        - Garage
-    groups:
-        - Bedroom
-        - Kitchen
-```
-
-## Belkin WeMo Switch
-
-The [WeMo Switch](http://www.belkin.com/us/p/P-F7C027/) is smart Wi-Fi controlled switch that can automate the control of any electric appliance - fridges, lights, coffee machines...
-
-The Platypush plugin requires `ouimeaux` and will work with no configuration needed.
-
-## Text-to-Speech support
-
-If `mplayer` is installed, you can trigger a machine to say custom phrases in any language through the `tts` plugin. Quite cool if you want to let your RaspberryPi to automatically read you out loud the news or when you get a notification on your phone.
-
-```yaml
-tts:
-    lang: en-gb  # Default language
-```
-
-## Shell plugin
-
-You can also run custom shell commands on the target machine through the `shell` plugin, that requires no configuration. Example of remote execution through the `pusher` script:
-
-```shell
-pusher --target hostname --action shell.exec --cmd "uname -a"
-```
-
-## HTTP requests plugin
-
-You can programmatically send HTTP requests in your event hooks and procedures through the `http.request` plugin.
-
-Example:
-
-```yaml
-event.hook.TellMeTheWeather:
-    if:
-        type: platypush.message.event.assistant.SpeechRecognizedEvent
-        phrase: tell me the weather
-    then:
-        -
-            action: http.request.get
-            args:
-                url: https://your-weather-provider.com/api/weather
-                params:
-                    - latlng: 0.0,0.0
-                headers:
-                    - X-Auth-Token: YOUR_TOKEN
-```
-
-## Database plugin
-
-You can use Platypush to programmatically insert, update, delete or select database records in your requests, procedures or event hooks. [SQLAlchemy](https://www.sqlalchemy.org/) is used as a backend, therefore Platypush support any engine schema natively supported by SQLAlchemy (SQLite, PostgreSQL, MySQL, Oracle...).
-
-Configuration:
-
-```yaml
-db:
-    engine:  sqlite:////home/user/temperature.db  # (Optional) default engine; can still be overridden in your db calls
-```
-
-```yaml
-procedure.sync.log_temperature:
-    -
-        action: http.request.get
-        args:
-            url: http://your-local-server/api/sensors/temperature  # Example JSON output: {"temperature":21.0}
-    -
-        action: db.insert
-        # engine: mysql://....  # Optionally, you can override the default engine to point to another db
-        table: apartment_stats_temp
-        records:
-            -
-                temperature: ${temperature}
-```
-
-Or, if you want to select from a table (returns a list of dictionaries):
-
-```shell
-curl -XPOST -d 'msg={"type":"request","target":"hostname","action":"db.select", "args": {"query":"select * from temperature", "engine":"sqlite:////home/user/temperature.db"}}' http://hostname:8008
-```
-```json
-{"id": null, "type": "response", "target": null, "origin": null, "response": {"output": [{"id": 1, "temperature": "21.0","created_at":"<timestamp>"}], "errors": []}}
-```
 
 # Mobile notification mirroring
 
