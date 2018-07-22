@@ -403,3 +403,9 @@ include:
     - include/backends.yaml
     - include/assistant_common.yaml
 ```
+
+Now you can take a more in-depth to look to the available:
+
+- [Plugins](plugins)
+- [Backends](backends)
+

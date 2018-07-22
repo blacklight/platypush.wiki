@@ -3,7 +3,9 @@ Platypush
 
 * [Architecture](#architecture)
 * [Installation](#installation)
-* [Configuration](configuration)
+* [Quickstart](quickstart)
+* [Plugins](plugins)
+* [Backends](backends)
 * [Shell interface](shell-interface)
 * [Writing your plugins](writing-your-own-plugins)
 * [Writing your backends](writing-your-own-backends)
