@@ -776,7 +776,7 @@ You can (or should) of course also use the [MQTT backend](Backends#mqtt-backend)
 * Send and receive pictures
 * ...and so on
 
-Note that you need to enable the Pushbullet backend in order to use this plugin.
+Note that you need to enable the [Pushbullet backend](backends#pushbullet-backend) in order to use this plugin.
 
 Example command to send a file to all of your connected Pushbullet devices:
 
