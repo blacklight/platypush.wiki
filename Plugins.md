@@ -822,7 +822,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # Adafruit IO plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/adafruit-io.html)
+[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/adafruit.io.html)
 
 [Adafruit IO](https://io.adafruit.com) is a message-based cloud storage for numerical values. You can use it to store reads from your sensors, see the values on the Adafruit dashboard wherever you are, trigger IFTTT rules if a value goes below or above a threshold and so on.
 
@@ -854,5 +854,5 @@ procedure.sync.OnSensorData:
 
 # Weather plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/weather.html)
+[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/weather.forecast.html)
 
