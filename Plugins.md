@@ -24,6 +24,7 @@
 * [MIDI plugin](#midi-plugin)
 * [MQTT plugin](#mqtt-plugin)
 * [Pushbullet plugin](#pushbullet-plugin)
+* [Kafka plugin](#kafka-plugin)
 * [IFTTT plugin](#ifttt-plugin)
 * [Adafruit IO plugin](#adafruit-io-plugin)
 * [Weather plugin](#weather-plugin)
@@ -45,6 +46,8 @@ music.mpd:
     host: localhost
     port: 6600
 ```
+
+It's advised to turn on the [MPD/Mopidy backend](backends#mpd-mopidy-backend) as well if you want to receive live events on your playback status.
 
 # Web interface
 
@@ -785,6 +788,35 @@ Example command to send a file to all of your connected Pushbullet devices:
 curl -XPOST -H 'Content-Type: application/json' \
     -d '{"type":"request", "target":"hostname", "action":"pushbullet.send_file", "args": {"filename":"/home/user/myphoto.jpg"}}' \
     http://hostname:8008/execute
+```
+
+# Kafka plugin
+
+[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/kafka.html)
+
+Use this plugin if you want to synchronize messages to your devices over a Kafka message instance. Some use cases:
+
+* Send asynchronous messages to other Kafka nodes
+* Send raw messages to other Platypush devices and build event hooks on them
+* Send directly JSON-formatted requests, responses or events to other Platypush devices
+
+The configuration is quite straightforward:
+
+```yaml
+kafka:
+    server: host:9092  # Default hostname and port where the Kafka broker runs. If None (default), then
+                       # you will either have to specify on `send_command`, or it will use the Kafka
+                       # backend configured server, if the Kafka backend is running
+```
+
+If you want to use Kafka to deliver messages to other Platypush devices keep in mind that their [Kafka backends](backends#kafka-backend) will listen by default on a queue named `platypush.<device_id>`.
+
+Example to send a text Kafka message:
+
+```shell
+curl -XPOST -H 'Content-Type: application/json' \
+    -d '{"type":"request", "target":"hostname", "action":"kafka.send_message", "args": {"msg":"My first Kafka message over Platypush"}}' \
+    http://localhost:8008/execute
 ```
 
 # IFTTT plugin

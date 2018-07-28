@@ -13,7 +13,6 @@
 * [Sensor backends](#sensor-backends)
     * [Infrared sensor](#infrared-sensor)
         * [ZeroBorg backend](#zeroborg-backend)
-    * [Leap Motion](#leap-motion)
     * [MCP3008](#mcp3008)
     * [Arduino and serial backend](#arduino-and-serial-backend)
 * [inotify backend](#inotify-backend)
@@ -595,9 +594,57 @@ You can also connect [IFTTT](https://ifttt.com) to Platypush actions by leveragi
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/kafka.html)
 
+[Apache Kafka](https://kafka.apache.org/) is a distributed streaming platform that allows you to build flexible message-based interfaces across your devices.
+
+You can connect Platypush to a Kafka broker server through this backend and configure it to listen for messages on a specific topic (default topic name: `platypush.<device_id>`).
+
+Messages received over the topic will:
+
+* Be processed as Platypush messages (requests, responses or messages) if they are valid JSON-formatted messages
+* Trigger a [`KafkaMessageEvent`](https://platypush.readthedocs.io/en/latest/platypush/event/kafka) that you can build event hooks on otherwise
+
+The configuration is quite straightforward:
+
+```yaml
+backend.kafka:
+    server: host:9092  # Kafka broker server and port to connect to
+    topic: platypush   # Default topic prefix to listen on. The actual topic name will be <topic>.<device_id>
+```
+
 # MPD/Mopidy backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/music.mpd.html)
+
+You can use this backend to get events from your MPD/Mopidy music server, for instance when a new track is being played, when the playback is paused/resumed or when the current playlist changes.
+
+Configuration:
+
+```yaml
+backend.music.mpd:
+    server: localhost  # MPD/Mopidy server
+    port: 6600         # Server port (default: 6600)
+    poll_seconds: 3    # How often you want to poll the server for updates (default: 3 seconds)
+```
+
+
+An example that sends a _scrobble_ request to [Last.FM](https://last.fm) when a new track is played:
+
+```yaml
+event.hook.ScrobbleNewTrack:
+    if:
+        type: platypush.message.event.music.NewPlayingTrackEvent
+    then:
+        -
+            action: lastfm.scrobble
+            args:
+                artist: ${track['artist']}
+                title: ${track['title']}
+        -
+            action: lastfm.update_now_playing
+            args:
+                artist: ${track['artist']}
+                title: ${track['title']}
+```
 
 # MIDI backend
 
@@ -620,10 +667,6 @@ You can also connect [IFTTT](https://ifttt.com) to Platypush actions by leveragi
 ### ZeroBorg backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.ir.zeroborg.html)
-
-## Leap Motion
-
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.leap.html)
 
 ## MCP3008
 
