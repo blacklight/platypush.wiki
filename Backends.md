@@ -650,9 +650,86 @@ event.hook.ScrobbleNewTrack:
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/midi.html)
 
+You can listen for events on a MIDI port. You can use to do things like connecting a MIDI keyboard or drumkit. You can set up cool things like controlling your house with your MIDI piano - with 88 keys you've got plenty of configuration choices :)
+
+Backend configuration:
+
+```yaml
+backend.midi:
+    device_name: MIDI_device_name   # MIDI device name to listen for events
+    midi_throttle_time: 0.5         # Set this (in seconds) if you want to throttle your MIDI messages.
+                                    # Useful in case you want to connect MIDI events to some plugin
+                                    # with a lower throughput and prevent flooding it.
+```
+
+Example that allows you to control the brightness of your Philips Hue lights using the slider on a connected MIDI controller:
+
+```yaml
+event.hook.OnMidiEvent:
+    if:
+        type: platypush.message.event.midi.MidiMessageEvent
+    then:
+        action: procedure.OnMidiEvent
+
+procedure.sync.OnMidiEvent:
+    # In this case the slider we want to listen to for MIDI events is on Channel 1 (MIDI 0xba)
+    # if they are related to main volume changes (MIDI message 2nd value: 7)
+    - if ${context['event'].args['message'][0] == 0xb0 and context['event'].args['message'][1] == 7}:
+        -
+            action: light.hue.bri
+            args:
+                # MIDI values are between 0 and 127, Hue brightness is between 0 and 255.
+                # Multiply the MIDI value by 2 to map it into the brightness space.
+                value: ${message[2] * 2}
+                groups:
+                    - Living Room
+```
+
 # Flic buttons backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/button.flic.html)
+
+[Flic buttons](https://flic.io/) are clever smart buttons controlled over bluetooth. You can get the app and configure it to run anything on a button press - running Tasker actions, playing some media, make a phone call etc. - or you can get the Flic backend configured on Platypush to use the buttons to control actions on your computer or Raspberry instead of your phone.
+
+The backend requires the available [Flic SDK](https://github.com/50ButtonsEach/fliclib-linux-hci) to be installed and the `flicd` daemon to be running. Then you'll have to pair your buttons with the Platypush device. Afterwards, you're ready to configure the backend and start creating some rules:
+
+```yaml
+backend.button.flic:
+    server: localhost   # Server where the flicd daemon runs
+```
+
+Some examples:
+
+```yaml
+event.hook.MusicPauseFlicButton:
+    if:
+        type: platypush.message.event.button.flic.FlicButtonEvent
+        btn_addr: 00:11:22:33:44:55   # Address of the button that will trigger this event
+        sequence:                     # Sequence press
+            - ShortPressEvent
+    then:
+        -
+            action: music.mpd.pause   # Toggle playback play/pause
+```
+
+Note the use of the `sequence` filter on the event. The default Flic app supports by default three types of presses - short, long and double press - that means maximum three possible actions per button.
+
+This backend gives you more freedom instead, you can configure your own custom sequences of short/long press actions (a long press is a press that lasts longer than 0.3 seconds), and even build your own "Morse code" to trigger actions - as long as it's practical and you can remember which sequence is for what of course :)
+
+Another example that starts an assistant conversation when the button is pressed three times (short press):
+
+```yaml
+event.hook.FlicButtonStartConversation:
+    if:
+        type: platypush.message.event.button.flic.FlicButtonEvent
+        btn_addr: 00:11:22:33:44:55
+        sequence:
+            - ShortPressEvent
+            - ShortPressEvent
+            - ShortPressEvent
+    then:
+        action: assistant.google.start_conversation
+```
 
 # Camera backend
 
