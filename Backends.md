@@ -985,6 +985,13 @@ event.hook.OnSmartCardRemoved:
         action: light.hue.off
 ```
 
+You cannot however, as of now, use the backend to parse the content of the smart card and build action based on the content. The reason is that such features are hard to achieve through the `pyscard` library alone, while it's relatively easy through the `nfc` library. However the `nfc` library [does not work with Python 3 yet](https://github.com/nfcpy/nfcpy/issues/47). As soon as the compatibility is fixed though it's very likely that more granular events based on the card content will be available.
+
+For now, you can for instance put your own custom Platypush commands on a smart card (e.g. to control lights, music or automate anything you want) through this procedure:
+
+* Use an app like [NFC Tools Pro](https://play.google.com/store/apps/details?id=com.wakdev.nfctools.pro&hl=en) to write your NFC tags. Write text records containing valid Platypush commands as JSON
+* Use [this script](https://gist.github.com/BlackLight/ec5c651336ca34cb632e80a16670905c) (run it with Python 2) that will listen for NFC events, parse the records on the card and dispatch them to Platypush if they are recognized
+
 # Weather forecast backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/weather.forecast.html)
