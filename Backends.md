@@ -11,7 +11,7 @@
 * [Camera backend](#camera-backend)
     * [Raspberry Pi camera backend](#raspberry-picamera-backend)
 * [Sensor backends](#sensor-backends)
-    * [Infrared sensor](#infrared-sensor)
+    * [Infrared sensors](#infrared-sensors)
         * [ZeroBorg backend](#zeroborg-backend)
     * [MCP3008](#mcp3008)
     * [Arduino and serial backend](#arduino-and-serial-backend)
@@ -737,29 +737,253 @@ event.hook.FlicButtonStartConversation:
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/camera.pi.html)
 
+Control your [RaspberryPi camera](https://www.raspberrypi.org/products/camera-module-v2/), take pictures or record either to file or to a network stream through this backend.
+
+You can programmatically control this backend (start and stop recording or take pictures) through the [Pi Camera plugin](https://platypush.readthedocs.io/en/latest/platypush/plugins/camera.pi.html).
+
+Sample configuration:
+
+```yaml
+backend.camera.pi:
+    listen_port: 2222    # TCP camera listen port
+    start_recording_on_startup: true  # If set (default) then the camera will start recording at startup. Otherwise,
+                                      # you can start recording with a call to the `camera.pi.start_recording` action
+```
+
+See the [online reference](https://platypush.readthedocs.io/en/latest/platypush/backend/camera.pi.html#platypush.backend.camera.pi.CameraPiBackend.__init__) for all the supported camera options.
+
+Once restarted Platypush you can connect to your Pi camera through a remote client using for instance vlc or mplayer:
+
+```bash
+# VLC
+vlc tcp/h264://hostname:2222
+
+# MPlayer
+mplayer -fps 200 -demuxer h264es ffmpeg://tcp://hostname:2222
+```
+
+If you want to take a picture through the cURL interface:
+
+```bash
+curl -XPOST -H 'Content-Type: application/json' \
+    -d '{"type":"request", "target":"hostname", "action":"camera.pi.take_picture", "args": {"image_file":"/tmp/my_picture.jpg"}}' \
+    http://hostname:8008/execute
+```
+
 # Sensor backends
 
-## Infrared sensor
+Platypush comes with a wide selection of backends to interact with sensors of various types. And you can easily create your own backend to interact with a new class of sensors by extending the [base sensor backend](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.html) and implement the `get_measurement` method to get the values. Any sensor backend gets a configuration interface that allows you to specify the poll interval and the thresholds:
+
+```yaml
+backend.sensor.sensor_name:
+    poll_seconds: 2   # How often get_measurement will be called to check for new data
+    thresholds:       # Map of thresholds for your sensors. It assumes that get_measurement returns
+                      # a dictionary like {"sensor_1":0.1, "sensor_2":0.2, ...}.
+                      # If the values go above or below one of the configured thresholds,
+                      # then either a SensorDataAboveThresholdEvent or SensorDataBelowThresholdEvent
+                      # will be triggered.
+        temperature: 25.0
+        humidity: 60.0
+        luminosity: 10.0
+```
+
+A sensor backend will trigger three types of events:
+
+* [`SensorDataChangeEvent`](https://platypush.readthedocs.io/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataChangeEvent.__init__) when the value read from a sensor changes
+* [`SensorDataAboveThresholdEvent`](https://platypush.readthedocs.io/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataAboveThresholdEvent.__init__) when a sensor value goes above a configured threshold
+* [`SensorDataBelowThresholdEvent`](https://platypush.readthedocs.io/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataBelowThresholdEvent.__init__) when a sensor value goes below a configured threshold
+
+## Infrared sensors
 
 ### ZeroBorg backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.ir.zeroborg.html)
 
+The [ZeroBorg](https://www.piborg.org/motor-control-1135/zeroborg) is a nice piece of circuitry that pairs quite well with any Raspberry and allows you to easily control motors. It also comes with a built-in infrared sensor. If this backend is enabled, it will listen for infrared events (e.g. from one of your remotes) that you can map to run any custom action.
+
+Configuration to enable the backend:
+
+```yaml
+backend.sensor.ir.zeroborg:
+    disabled: False
+```
+
+Then restart Platypush and check the application logs while you generate infrared events through e.g. a tv or stereo remote. You'll see the mapped infrared message in the logs as a hexadecimal string:
+
+```
+Received event: {"id": "...", "args": {"message": "FFFF805151445445154455145444", "type": "platypush.message.event.sensor.ir.IrKeyDownEvent"}, "origin": "hostname", "target": "hostname", "type": "event"}
+Received event: {"id": "...", "args": {"message": "FFFF", "type": "platypush.message.event.sensor.ir.IrKeyUpEvent"}, "origin": "hostname", "target": "hostname", "type": "event"}
+```
+
+You can then build event hooks when a specific key is pressed:
+
+```yaml
+event.hook.OnRemoteBlueLightPress:
+    if:
+        type: platypush.message.event.sensor.ir.IrKeyDownEvent
+        message: FFFF805151445445154455145444
+    then:
+        action: light.hue.on
+```
+
 ## MCP3008
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.mcp3008.html)
+
+The [MCP3008](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/mcp3008) is a very useful ADC converter that you can use to read data from multiple analog sources and transmit them to a digital device that doesn't support direct GPIO analog input (like the Raspberry Pi). You can use it instead of an Arduino or serial device if you want lower latency, or a more compact or cheaper solution.
+
+Sample configuration:
+
+```yaml
+backend.sensor.mcp3008:
+    poll_seconds: 2
+```
+
+Note that this backend requires the [MCP3008 plugin](plugins#mcp3008) to be configured as well.
+
+You can now configure event hooks based on the events you get:
+
+```yaml
+# Save new sensor measurements to a database table
+event.hook.OnSensorData:
+    if:
+        type: platypush.message.event.sensor.SensorDataChangeEvent
+    then:
+        action: db.insert
+        engine: sqlite:////home/user/sensors.db
+        table: measurements
+        records:
+            - temperature: ${data['temperature']}
+
+# Or deliver it to an Adafruit IO feed
+event.hook.OnSensorData_2:
+    if:
+        type: platypush.message.event.sensor.SensorDataChangeEvent
+    then:
+        action: adafruit.io.send
+        args:
+            feed: house-temperature
+            value: ${data['temperature']}
+
+# Turn on a fan connected to a smart switch if the temperature goes above threshold
+event.hook.OnSensorAboveThreshold:
+    if:
+        type: platypush.message.event.sensor.SensorDataAboveThresholdEvent
+    then:
+        action: switch.tplink.on
+        args:
+            device: fan
+```
 
 ## Arduino and serial backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.serial.html)
 
+It's possible to poll for sensor events on a serial interface as well, e.g. through an Arduino or compatible device. The only advice is to program your microcontroller so that it returns sensors data as a JSON string over the serial interface, e.g.
+
+```json
+{"temperature":22.5, "humidity":45, "luminosity":35.0}
+```
+
+Then all you have to do is to configure the [serial plugin](plugins#serial) to point to your serial device and enable the serial backend like you would do with any other sensors backend:
+
+```yaml
+backend.sensor.sensor_name:
+    poll_seconds: 2   # How often get_measurement will be called to check for new data
+    thresholds:       # Map of thresholds for your sensors. It assumes that get_measurement returns
+                      # a dictionary like {"sensor_1":0.1, "sensor_2":0.2, ...}.
+                      # If the values go above or below one of the configured thresholds,
+                      # then either a SensorDataAboveThresholdEvent or SensorDataBelowThresholdEvent
+                      # will be triggered.
+        temperature: 25.0
+        humidity: 60.0
+        luminosity: 10.0
+```
+
+You can now configure your event hooks on `SensorDataChangeEvent`, `SensorDataAboveThresholdEvent` and `SensorDataBelowThresholdEvent` events.
+
 # inotify backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/inotify.html)
 
+[inotify](https://en.wikipedia.org/wiki/Inotify) is a Linux kernel subsystem that allows you to monitor events on your filesystem (file opened, changed, created etc.).
+
+Platypush provides an inotify backend that can trigger events whenever a monitored filesystem resource (file or directory) is opened, changed, created, removed etc.
+
+Example configuration:
+
+```yaml
+backend.inotify:
+    watch_paths:    # Paths (files or directories) to be watched for events
+        - /home/user/my_dir
+        - /etc/passwd
+        - /mnt/hd/media
+```
+
+You can now create event hooks whenever a file is changed, opened etc.:
+
+```yaml
+# Send me an email whenever /etc/passwd is changed
+event.hook.OnFileChanged:
+    if:
+        type: platypush.message.event.path.PathModifyEvent
+        path: /etc/passwd
+    then:
+        action: google.mail.compose
+        args:
+            sender: me@gmail.com
+            to: me@gmail.com
+            subject: /etc/passwd file changed
+            body: The /etc/passwd file has been changed
+            files:
+                - /etc/passwd
+```
+
 # Smart cards backend
 
 [Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/scard.html)
+
+You can use the smart card backend to read smart card (NFC) events through a USB or compatible NFC card reader.
+
+Configuration:
+
+```yaml
+backend.scard:
+    atr:    # List of ATRs (Answer To Reset, a standard answer provided by smart cards
+            # conforming to the ISO/IEC 7816 standard that identifies the card's
+            # producer, model and state) tha to react on. If not specified (default),
+            # then Platypush will react on events from any card, otherwise only
+            # for these selected ATRs
+        - ATR1
+        - ATR2
+        - ATR3
+```
+
+Remember that if you want to enable a backend with no configuration all you have to do is configure it with the `disabled: false` line.
+
+So far this backend will trigger events only upon detected/removed card, adding the detected ATR to the event context.
+
+You can get the ATR of a smart card with an NFC utils app, or you can approach the card to the reader while Platypush is running and then get the ATR from the triggered event.
+
+You can then build event hooks like these, that emulate the "hotel room" lights behaviour through a smart card:
+
+```yaml
+# Turn on the lights when the reader detects a smart card with a specific ATR
+event.hook.OnSmartCardDetected:
+    if:
+        type: platypush.message.event.scard.SmartCardDetectedEvent
+        atr: ATR1
+    then:
+        action: light.hue.on
+
+# Turn off the lights when the card is removed from the reader
+event.hook.OnSmartCardRemoved:
+    if:
+        type: platypush.message.event.scard.SmartCardRemovedEvent
+        atr: ATR1
+    then:
+        action: light.hue.off
+```
 
 # Weather forecast backend
 

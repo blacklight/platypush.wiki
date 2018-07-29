@@ -590,6 +590,8 @@ Output:
 }
 ```
 
+If you want to poll your sensors periodically and get a Platypush event whenever their values change then you may want to enable the [MCP3008 backend](backends#mcp3008) as well.
+
 ## Distance
 
 [Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/gpio.sensor.distance.html)
@@ -642,7 +644,7 @@ serial:
     baud_rate: 9600
 ```
 
-If you're using udev to dynamically assign your device names, you might consider configuring [udev rules](https://wiki.archlinux.org/index.php/udev#About_udev_rules) to prevent the "dance" of the device names when they are disconnected and reconnected (and renamed to ACM0, ACM1, ACM2 etc.).
+If you're using udev to dynamically assign your device names, you might consider configuring [udev rules](https://wiki.archlinux.org/index.php/udev#About_udev_rules) to prevent the "dance" of the device names when they are disconnected and reconnected (and renamed to ACM0, ACM1, ACM2, or USB0, USB1 etc.).
 
 cURL example:
 
