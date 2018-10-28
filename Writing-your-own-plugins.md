@@ -15,36 +15,72 @@ The `__init__.py` will look like this:
 ```python
 import batman
 
-from platypush.message.response import Response
-
-from .. import LightPlugin
+# Decorator used to identify class methods to be exposed as plugin actions
+from platypush.plugins import action
+from platypush.plugins.light import LightPlugin
 
 class LightBatsignalPlugin(LightPlugin):
     def __init__(self, intensity=100):
         super().__init__()
         self.batsignal = batman.Batsignal(intensity)
 
+    @action
+    def status(self):
+        return {'status': self.batsignal.status()}
+
+    @action
     def on(self, urgent=False):
         if urgent:
             self.batsignal.notify_robin()
 
         self.batsignal.on()
-        return Response(output='ok')
+        return self.status()
 
+    @action
     def off(self):
         self.batsignal.off()
-        return Response(output='ok')
+        return self.status()
 
+    @action
     def toggle(self):
-        self.batsignal.toggle()
-        return Response(output='ok')
+        if self.batsignal.status().on:
+            self.batsignal.off()
+        else:
+            self.batsignal.on()
+
+        return self.status()
 
 ```
 
 6. Rebuild and reinstall `platypush` if required and relaunch it.
 
-7. Test your new plugin by sending some bullets to it:
+7. Test your new plugin by sending some requests to it:
+
+* Via cURL:
 
 ```shell
-pusher --target your_pc --action light.batsignal.on --urgent 1
+curl -XPOST -H 'Content-Type: application/json' \
+    -d '{"type":"request", "target":"hostname", "action":"light.batsignal.on"}' \
+    http://hostname:8008/execute
 ```
+
+* Via TCP backend:
+
+```shell
+echo -n '{"type":"request", "target":"hostname", "action":"light.batsignal.on"}' | nc hostname 3333
+```
+
+* Via Redis backend:
+
+```shell
+echo "RPUSH platypush_bus_mq '{\"type\":\"request\",\"target\":\"turing\",\"action\":\"light.batsignal.on\"}'" | redis-cli
+```
+
+* Via websocket backend:
+
+```shell
+wscat -w 0 -c 'ws://turing:8765' -x '{"type":"request", "target":"hostname", "action":"light.batsignal.on"}'
+```
+
+Or you can even experiment and connect [Node-Red](https://nodered.org) components and flows to trigger your custom action.
+

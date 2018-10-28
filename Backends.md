@@ -3,6 +3,8 @@
 * [Assistant backend](#assistant-backend)
 * [Redis backend](#redis-backend)
 * [MQTT backend](#mqtt-backend)
+* [Websocket backend](#websocket-backend)
+* [TCP backend](#tcp-backend)
 * [Pushbullet backend](#pushbullet-backend)
 * [Kafka backend](#kafka-backend)
 * [MPD/Mopidy backend](#mpd-mopidy-backend)
@@ -402,6 +404,59 @@ backend.mqtt:
 ```
 
 You can now start sending messages to your backend through the [MQTT plugin](plugins#mqtt-plugin) or another app, also running on another machine.
+
+# Websocket backend
+
+[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/websocket.html)
+
+You can send messages to Platypush over a websocket connection. Example configuration:
+
+```yaml
+backend.websocket:
+    port: 8765               # Websocket port (default: 8765)
+    bind_address: 0.0.0.0    # Bind address (default: 0.0.0.0, accept any connection)
+    ssl_cert: ~/.ssl/certs/localhost.pem  # Path to the PEM certificate file if you want to enable SSL (default: None)
+    client_timeout: 60       # Close an inactive websocket client connection after these many seconds.
+                             # A zero-value will keep the connection alive until closure or client timeout
+                             # (default: 60 seconds)
+```
+
+After enabling you can easily send messages to Platypush through your JavaScript code, for example:
+
+```javascript
+var socket = new WebSocket('ws://hostname:8765');
+socket.onmessage = (msg) => {
+    console.log(msg);
+};
+
+var msg = {"type":"request", "target":"hostname", "action":"plugin.action"};
+socket.send(JSON.stringify(msg));
+```
+
+Or through command-line tools like [wscat](https://www.npmjs.com/package/wscat):
+
+```shell
+wscat -w 0 -c 'ws://turing:8765' -x '{"type":"request", "target":"hostname", "action":"light.batsignal.on"}'
+```
+
+# TCP backend
+
+[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/tcp.html)
+
+Platypush comes with a simple TCP socket-backend that will simply read JSON messages from a specified port, forward them to the bus and process the responses back on the client socket. Example configuration:
+
+```yaml
+backend.tcp:
+    port: 5555               # Listen port
+    bind_address: 0.0.0.0    # Bind address (default: 0.0.0.0, accept any connection)
+    listen_queue: 5          # Size of the TCP connections pool (default: 5)
+```
+
+After enabling and restarting Platypush you can easily test this backend with tools like telnet or netcat:
+
+```shell
+echo -n '{"type":"request", "target":"hostname", "action":"plugin.action"}' | nc hostname 5555
+```
 
 # Pushbullet backend
 
