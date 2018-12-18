@@ -6,6 +6,7 @@ Platypush
 * [Quickstart](quickstart)
 * [Plugins](plugins)
 * [Backends](backends)
+* [Run Platypush in a container](run-platypush-in-a-container)
 * [Shell interface](shell-interface)
 * [Writing your plugins](writing-your-own-plugins)
 * [Writing your backends](writing-your-own-backends)
