@@ -12,7 +12,7 @@ device_id:
     # NOTE: It's mandatory to specify a device_id when building
     # a Platypush container. Containers will have their hostname
     # dynamycally set by Docker and therefore won't be a reliable default
-    leibniz
+    my-image
 
 logging:
     # Log to container stdout/stderr
@@ -63,10 +63,10 @@ autoremote:
 2. Build a Docker image out of the configuration file using `platydock`:
 
 ```shell
-platydock build my-image -c /path/to/config.yaml
+platydock build -c /path/to/config.yaml
 ```
 
-Note that `platydock` will inspect your configuration file and automatically idenfify required dependencies and exposed ports.
+Note that `platydock` will inspect your configuration file and automatically identify required dependencies and exposed ports.
 
 3. Start the new image:
 
