@@ -8,7 +8,6 @@ Platypush
 * [Backends](backends)
 * [Run Platypush in a virtual environment](run-platypush-in-a-virtual-environment)
 * [Run Platypush in a container](run-platypush-in-a-container)
-* [Shell interface](shell-interface)
 * [Writing your plugins](writing-your-own-plugins)
 * [Writing your backends](writing-your-own-backends)
 
