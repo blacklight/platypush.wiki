@@ -26,7 +26,7 @@ Platypush backends are components that can listen for event on any source that g
 
 # HTTP server
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/http.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/http.html)
 
 The HTTP server is a powerful feature of Platypush and one of the main ways to interact with the application and its components. If configured, the HTTP backend will run a Flask server (default port: 8008) that you can use to interact with Platypush in several ways:
 
@@ -142,7 +142,7 @@ Note that you can design the layout of the dashboard by specifying how many colu
 
 # RSS feeds backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/http.poll.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/http.poll.html)
 
 Platypush comes with an `http.poll` backend that allows you to poll web resources (JSON endpoints, RSS feeds etc.) for new items.
 
@@ -201,7 +201,7 @@ You can also configure the backend to generate a digest of the new items it scan
 
 # Assistant backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/assistant.google.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/assistant.google.html)
 
 The assistant backend allows you to interact with a built-in voice assistant. Only the Google Assistant is currently supported (sorry Amazon).
 
@@ -373,7 +373,7 @@ If you use the web panel or the dashboard you'll also notice that the assistant 
 
 # Redis backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/redis.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/redis.html)
 
 [Redis](https://redis.io/) is an in-memory data structure store. It can be used as an in-memory store, as a cache or as a message broker. Obviously, latter case is quite interesting when it comes to Platypush :)
 
@@ -395,7 +395,7 @@ Messages received over the configured queue (requests, responses or events) will
 
 # MQTT backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/mqtt.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/mqtt.html)
 
 [MQTT](http://mqtt.org/) is a message-queue based protocol to exchange messages across devices. MQTT implementations like Paho MQTT, Mosquitto and Adafruit IO are quite popular for communication across IoT devices. You can interact with an MQTT service through this plugin to build any arbitrary complex message-based logic across your Platypush devices. The asynchronous nature of MQTT makes it a better candidate over the HTTP plugin to deliver messages to other devices if you don't mind much about the response.
 
@@ -416,7 +416,7 @@ You can now start sending messages to your backend through the [MQTT plugin](plu
 
 # Websocket backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/websocket.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/websocket.html)
 
 You can send messages to Platypush over a websocket connection. Example configuration:
 
@@ -450,7 +450,7 @@ wscat -w 0 -c 'ws://turing:8765' -x '{"type":"request", "target":"hostname", "ac
 
 # TCP backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/tcp.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/tcp.html)
 
 Platypush comes with a simple TCP socket-backend that will simply read JSON messages from a specified port, forward them to the bus and process the responses back on the client socket. Example configuration:
 
@@ -469,7 +469,7 @@ echo -n '{"type":"request", "target":"hostname", "action":"plugin.action"}' | nc
 
 # Pushbullet backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/pushbullet.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/pushbullet.html)
 
 [Pushbullet](https://www.pushbullet.com/) is a quite cool piece of software to keep your devices in sync, exchange messages, synchronize clipboards and sms across devices, access remote files, and so on. You can install it as an Android or iPhone app, as a browser extension, or use it from your browser directly. It can be quite powerful if paired with Platypush - and it has the first backend I have developed as well. You can use the plugin in pair with the backend to do things like:
 
@@ -646,7 +646,7 @@ You can also send raw Platypush messages (requests, responses and events) over P
 
 Such feature is quite useful for example to execute plugin actions or deliver events to your Platypush devices through your Android device, using [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm) with the [Pushbullet plugin](https://play.google.com/store/apps/details?id=com.gerus.push.tasker). For instance, you can create a rule that sends a specific text to your Platypush device or a JSON request with a properly formatted request whenever your phone enters your home area, for example to turn on the lights or the heating.
 
-You can also communicate the other way around: you can programmatically send pushes to Pushbullet from Platypush using the [plugin](https://platypush.readthedocs.io/en/latest/platypush/plugins/pushbullet.html) and you can build rules in Tasker on your mobile device to execute specific actions depending on the received message - for example start ringing if you say "find my phone" to the assistant, play a song by URI on the Spotify app, open Google Maps with the directions from your home to a specific place, and so on.
+You can also communicate the other way around: you can programmatically send pushes to Pushbullet from Platypush using the [plugin](https://docs.platypush.tech/en/latest/platypush/plugins/pushbullet.html) and you can build rules in Tasker on your mobile device to execute specific actions depending on the received message - for example start ringing if you say "find my phone" to the assistant, play a song by URI on the Spotify app, open Google Maps with the directions from your home to a specific place, and so on.
 
 You can also connect [IFTTT](https://ifttt.com) to Platypush actions by leveraging Pushbullet. For example, you can create an applet triggered on sunset (date/time channel) to turn on the lights by sending a push like this to your Platypush device:
 
@@ -656,7 +656,7 @@ You can also connect [IFTTT](https://ifttt.com) to Platypush actions by leveragi
 
 # Kafka backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/kafka.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/kafka.html)
 
 [Apache Kafka](https://kafka.apache.org/) is a distributed streaming platform that allows you to build flexible message-based interfaces across your devices.
 
@@ -665,7 +665,7 @@ You can connect Platypush to a Kafka broker server through this backend and conf
 Messages received over the topic will:
 
 * Be processed as Platypush messages (requests, responses or messages) if they are valid JSON-formatted messages
-* Trigger a [`KafkaMessageEvent`](https://platypush.readthedocs.io/en/latest/platypush/event/kafka) that you can build event hooks on otherwise
+* Trigger a [`KafkaMessageEvent`](https://docs.platypush.tech/en/latest/platypush/event/kafka) that you can build event hooks on otherwise
 
 The configuration is quite straightforward:
 
@@ -677,7 +677,7 @@ backend.kafka:
 
 # MPD/Mopidy backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/music.mpd.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/music.mpd.html)
 
 You can use this backend to get events from your MPD/Mopidy music server, for instance when a new track is being played, when the playback is paused/resumed or when the current playlist changes.
 
@@ -712,7 +712,7 @@ event.hook.ScrobbleNewTrack:
 
 # MIDI backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/midi.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/midi.html)
 
 You can listen for events on a MIDI port. You can use to do things like connecting a MIDI keyboard or drumkit. You can set up cool things like controlling your house with your MIDI piano - with 88 keys you've got plenty of configuration choices :)
 
@@ -751,7 +751,7 @@ procedure.sync.OnMidiEvent:
 
 # Flic buttons backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/button.flic.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/button.flic.html)
 
 [Flic buttons](https://flic.io/) are clever smart buttons controlled over bluetooth. You can get the app and configure it to run anything on a button press - running Tasker actions, playing some media, make a phone call etc. - or you can get the Flic backend configured on Platypush to use the buttons to control actions on your computer or Raspberry instead of your phone.
 
@@ -799,11 +799,11 @@ event.hook.FlicButtonStartConversation:
 
 ## Raspberry Pi camera backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/camera.pi.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/camera.pi.html)
 
 Control your [RaspberryPi camera](https://www.raspberrypi.org/products/camera-module-v2/), take pictures or record either to file or to a network stream through this backend.
 
-You can programmatically control this backend (start and stop recording or take pictures) through the [Pi Camera plugin](https://platypush.readthedocs.io/en/latest/platypush/plugins/camera.pi.html).
+You can programmatically control this backend (start and stop recording or take pictures) through the [Pi Camera plugin](https://docs.platypush.tech/en/latest/platypush/plugins/camera.pi.html).
 
 Sample configuration:
 
@@ -814,7 +814,7 @@ backend.camera.pi:
                                       # you can start recording with a call to the `camera.pi.start_recording` action
 ```
 
-See the [online reference](https://platypush.readthedocs.io/en/latest/platypush/backend/camera.pi.html#platypush.backend.camera.pi.CameraPiBackend.__init__) for all the supported camera options.
+See the [online reference](https://docs.platypush.tech/en/latest/platypush/backend/camera.pi.html#platypush.backend.camera.pi.CameraPiBackend.__init__) for all the supported camera options.
 
 Once restarted Platypush you can connect to your Pi camera through a remote client using for instance vlc or mplayer:
 
@@ -836,7 +836,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # Sensor backends
 
-Platypush comes with a wide selection of backends to interact with sensors of various types. And you can easily create your own backend to interact with a new class of sensors by extending the [base sensor backend](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.html) and implement the `get_measurement` method to get the values. Any sensor backend gets a configuration interface that allows you to specify the poll interval and the thresholds:
+Platypush comes with a wide selection of backends to interact with sensors of various types. And you can easily create your own backend to interact with a new class of sensors by extending the [base sensor backend](https://docs.platypush.tech/en/latest/platypush/backend/sensor.html) and implement the `get_measurement` method to get the values. Any sensor backend gets a configuration interface that allows you to specify the poll interval and the thresholds:
 
 ```yaml
 backend.sensor.sensor_name:
@@ -853,15 +853,15 @@ backend.sensor.sensor_name:
 
 A sensor backend will trigger three types of events:
 
-* [`SensorDataChangeEvent`](https://platypush.readthedocs.io/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataChangeEvent.__init__) when the value read from a sensor changes
-* [`SensorDataAboveThresholdEvent`](https://platypush.readthedocs.io/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataAboveThresholdEvent.__init__) when a sensor value goes above a configured threshold
-* [`SensorDataBelowThresholdEvent`](https://platypush.readthedocs.io/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataBelowThresholdEvent.__init__) when a sensor value goes below a configured threshold
+* [`SensorDataChangeEvent`](https://docs.platypush.tech/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataChangeEvent.__init__) when the value read from a sensor changes
+* [`SensorDataAboveThresholdEvent`](https://docs.platypush.tech/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataAboveThresholdEvent.__init__) when a sensor value goes above a configured threshold
+* [`SensorDataBelowThresholdEvent`](https://docs.platypush.tech/en/latest/platypush/events/sensor.html#platypush.message.event.sensor.SensorDataBelowThresholdEvent.__init__) when a sensor value goes below a configured threshold
 
 ## Infrared sensors
 
 ### ZeroBorg backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.ir.zeroborg.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/sensor.ir.zeroborg.html)
 
 The [ZeroBorg](https://www.piborg.org/motor-control-1135/zeroborg) is a nice piece of circuitry that pairs quite well with any Raspberry and allows you to easily control motors. It also comes with a built-in infrared sensor. If this backend is enabled, it will listen for infrared events (e.g. from one of your remotes) that you can map to run any custom action.
 
@@ -892,7 +892,7 @@ event.hook.OnRemoteBlueLightPress:
 
 ## MCP3008
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.mcp3008.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/sensor.mcp3008.html)
 
 The [MCP3008](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/mcp3008) is a very useful ADC converter that you can use to read data from multiple analog sources and transmit them to a digital device that doesn't support direct GPIO analog input (like the Raspberry Pi). You can use it instead of an Arduino or serial device if you want lower latency, or a more compact or cheaper solution.
 
@@ -941,7 +941,7 @@ event.hook.OnSensorAboveThreshold:
 
 ## Arduino and serial backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/sensor.serial.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/sensor.serial.html)
 
 It's possible to poll for sensor events on a serial interface as well, e.g. through an Arduino or compatible device. The only advice is to program your microcontroller so that it returns sensors data as a JSON string over the serial interface, e.g.
 
@@ -968,7 +968,7 @@ You can now configure your event hooks on `SensorDataChangeEvent`, `SensorDataAb
 
 # inotify backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/inotify.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/inotify.html)
 
 [inotify](https://en.wikipedia.org/wiki/Inotify) is a Linux kernel subsystem that allows you to monitor events on your filesystem (file opened, changed, created etc.).
 
@@ -1005,7 +1005,7 @@ event.hook.OnFileChanged:
 
 # Smart cards backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/scard.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/scard.html)
 
 You can use the smart card backend to read smart card (NFC) events through a USB or compatible NFC card reader.
 
@@ -1058,5 +1058,5 @@ For now, you can for instance put your own custom Platypush commands on a smart 
 
 # Weather forecast backend
 
-[Backend reference](https://platypush.readthedocs.io/en/latest/platypush/backend/weather.forecast.html)
+[Backend reference](https://docs.platypush.tech/en/latest/platypush/backend/weather.forecast.html)
 

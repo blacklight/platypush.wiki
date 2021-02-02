@@ -32,11 +32,11 @@
 * [Torrent plugin](#torrent-plugin)
 * [Weather plugin](#weather-plugin)
 
-A couple of plugins are available out of the box with Platypush under `plugins/`. Some of them may require extra Python or system dependencies. This page will show you some of the available plugins and some possible use cases, although the only real limit to how to connect things together is just your own imagination. This is not intended to be a complete reference of all the available plugins with their supported methods and dependencies, please refer to our [ReadTheDocs](https://platypush.readthedocs.io/en/latest/plugins.html) page for a more complete reference.
+A couple of plugins are available out of the box with Platypush under `plugins/`. Some of them may require extra Python or system dependencies. This page will show you some of the available plugins and some possible use cases, although the only real limit to how to connect things together is just your own imagination. This is not intended to be a complete reference of all the available plugins with their supported methods and dependencies, please refer to our [ReadTheDocs](https://docs.platypush.tech/en/latest/plugins.html) page for a more complete reference.
 
 # MPD/Mopidy support
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/music.mpd.html).
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/music.mpd.html).
 
 [MPD](https://musicpd.org/) is an application that allows to manage and play your music collection through a scalable client/server model. You can have your server running on a machine with a hard drive stuffed with mp3s, and access your collection from anywhere using a big family of compatible command line, graphical, web or mobile clients. [Mopidy](https://www.mopidy.com/) is an evolution of MPD that allows you to access music content from multiple sources through a wide set of plugins - e.g. Spotify, SoundCloud, Deezer, Pandora, TuneIn, Google Music.
 
@@ -118,7 +118,7 @@ procedure.sync.search_and_play_song:
 
 # Redis plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/redis.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/redis.html)
 
 [Redis](https://redis.io/) is an in-memory data structure store. It can be used as an in-memory store, as a cache or as a message broker. Obviously, latter case is quite interesting when it comes to Platypush :)
 
@@ -134,7 +134,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # Video and media support
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/video.omxplayer.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/video.omxplayer.html)
 
 Platypush comes with support for video media, including YouTube, local media and torrents. It's quite handy to turn a RaspberryPi into a full-blown media server or a Chromecast on steroids, voice controls included.
 
@@ -246,7 +246,7 @@ If you enabled the plugin you'll also have a nice [video search and control tab]
 
 # Philips Hue lights support
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/light.hue.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/light.hue.html)
 
 Control your [Philips Hue](https://www2.meethue.com/en-us) lights with custom requests and events triggered by your devices.
 
@@ -302,7 +302,7 @@ By enabling any of these plugins (even creating an empty config entry just with 
 
 ## Belkin WeMo Switch
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/switch.wemo.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/switch.wemo.html)
 
 The [WeMo Switch](http://www.belkin.com/us/p/P-F7C027/) is smart Wi-Fi controlled switch that can automate the control of any electric appliance - fridges, lights, coffee machines...
 
@@ -316,7 +316,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 ## TP-Link smart plugs
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/switch.tplink.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/switch.tplink.html)
 
 This plugin allows you to interact with TP-Link smart plugs like the [HS100](https://www.tp-link.com/us/products/details/cat-5516_HS100.html).
 
@@ -330,7 +330,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 ## Switchbot
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/switch.switchbot.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/switch.switchbot.html)
 
 [Switchbot](https://www.switch-bot.com/) is a quite interesting smart home device as it aims to make non-smart devices "smart". It consists in a box with a small bluetooth-controlled mechanical arm that can apply enough pressure to press any button - you can use it to control through Platypush the buttons on your coffee machine, your dishwasher or your old tv for instance.
 
@@ -363,7 +363,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # Shell plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/shell.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/shell.html)
 
 You can also run custom shell commands on the target machine through the `shell` plugin, that requires no configuration. Example of remote execution through the `pusher` script:
 
@@ -373,7 +373,7 @@ pusher --target hostname --action shell.exec --cmd "uname -a"
 
 # HTTP requests plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/http.request.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/http.request.html)
 
 You can programmatically send HTTP requests in your event hooks and procedures through the `http.request` plugin.
 
@@ -397,7 +397,7 @@ event.hook.TellMeTheWeather:
 
 # Database plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/db.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/db.html)
 
 You can use Platypush to programmatically insert, update, delete or select database records in your requests, procedures or event hooks. [SQLAlchemy](https://www.sqlalchemy.org/) is used as a backend, therefore Platypush support any engine schema natively supported by SQLAlchemy (SQLite, PostgreSQL, MySQL, Oracle...).
 
@@ -423,7 +423,7 @@ procedure.sync.log_temperature:
                 temperature: ${temperature}
 ```
 
-[update](https://platypush.readthedocs.io/en/latest/platypush/plugins/db.html#platypush.plugins.db.DbPlugin.update) and [delete](https://platypush.readthedocs.io/en/latest/platypush/plugins/db.html#platypush.plugins.db.DbPlugin.delete) methods are also available.
+[update](https://docs.platypush.tech/en/latest/platypush/plugins/db.html#platypush.plugins.db.DbPlugin.update) and [delete](https://docs.platypush.tech/en/latest/platypush/plugins/db.html#platypush.plugins.db.DbPlugin.delete) methods are also available.
 
 If you want to programmatically select from a table via HTTP call (returns a list of dictionaries):
 
@@ -445,7 +445,7 @@ curl -XPOST -H 'Content-type: application/json' \
 
 # Variables
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/variable.google.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/variable.google.html)
 
 `variable` is a special plugin that allows to set, get and unset variables that you can reuse for instance within a procedure execution, to store states that will be used by some other pieces of logic, or share data with other programs.
 
@@ -482,7 +482,7 @@ curl -XPOST -H 'Content-type: application/json' \
 
 # Google Assistant plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/assistant.google.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/assistant.google.html)
 
 If you have the Google Assistant backend configured, then you can use the assistant plugin to programmatically start or stop an interaction with the assistant. For instance, you can start a conversation without saying the "Ok, Google" hotword by pressing a Flic button, if you have the Flic backend configured:
 
@@ -499,7 +499,7 @@ event.hook.FlicButtonStartConversation:
 
 # Calendar plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/calendar.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/calendar.html)
 
 You can use the calendar plugin to get your upcoming events or (*TODO*) change or create events on multiple data sources - Google Calendar, Facebook events calendar, remote ICal resource etc.
 
@@ -515,7 +515,7 @@ calendar:
             url: https://www.facebook.com/ical/u.php?uid=USER_ID&key=FB_KEY
 ```
 
-Note the use of the Google Calendar plugin type. The Google Calendar plugin belongs to the family of Google plugins, which currently includes Calendar, GMail and Maps (to be expanded). Check the instruction on the [Google plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/google.html) on how to generate OAuth2 tokens for your Google account that these plugins can use.
+Note the use of the Google Calendar plugin type. The Google Calendar plugin belongs to the family of Google plugins, which currently includes Calendar, GMail and Maps (to be expanded). Check the instruction on the [Google plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/google.html) on how to generate OAuth2 tokens for your Google account that these plugins can use.
 
 # Sensor plugins
 
@@ -523,7 +523,7 @@ You can query sensors connect through multiple interfaces through Platypush.
 
 ## MCP3008
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/gpio.sensor.mcp3008.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/gpio.sensor.mcp3008.html)
 
 The [MCP3008](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/mcp3008) is a very useful ADC converter that you can use to read data from multiple analog sources and transmit them to a digital device that doesn't support direct GPIO analog input (like the Raspberry Pi). You can use it instead of an Arduino or serial device if you want lower latency, or a more compact or cheaper solution.
 
@@ -597,7 +597,7 @@ If you want to poll your sensors periodically and get a Platypush event whenever
 
 ## Distance
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/gpio.sensor.distance.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/gpio.sensor.distance.html)
 
 I've tested this plugin quite successfully with the [HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) ultrasound distance sensor, an inexpensive and accurate options for anyone playing with robotics.
 
@@ -633,7 +633,7 @@ Output (in millimiters):
 
 # Serial
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/serial.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/serial.html)
 
 Use the serial plugin if you want to read analog data through serial interface (typical use cases: Arduino or compatible devices, serial ports etc.).
 
@@ -677,7 +677,7 @@ Once you enable the `serial` or `mcp3008` plugin and backend you'll be able to m
 
 # ZeroBorg
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/gpio.zeroborg.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/gpio.zeroborg.html)
 
 The [ZeroBorg](https://www.piborg.org/motor-control-1135/zeroborg) is a nice piece of circuitry that pairs quite well with Raspberry Pi and compatible devices. It comes with four outputs that you can use to control motors and servos by applying a current. It also comes with an infrared sensor that you can use to detect inputs from an IR remote, Platypush provides a backend to read events from this sensor as well.
 
@@ -738,7 +738,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # MIDI plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/midi.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/midi.html)
 
 Some of the musicians who ended up on this page probably know the [MIDI protocol](http://www.indiana.edu/~emusic/361/midi.htm). Platypush allows you to register a custom MIDI device that can send messages to the OS MIDI sequencer. It's like tricking your machine to think that Platypush is a MIDI keyboard or drum machine. You can for instance create some instrument tracks in LMMS or FruityLoops, link them to your Platypush MIDI source, and play notes through any kind of events that Platypush can process - you can use a Leap Motion to play notes by just waving your hand, use a proximity sensor, play notes with switches and buttons, and so on, the only limit being your creativity.
 
@@ -750,13 +750,13 @@ curl -XPOST -H 'Content-Type: application/json' \
     http://hostname:8008/execute
 ```
 
-You can also send raw MIDI messages through the [`send_message`](https://platypush.readthedocs.io/en/latest/platypush/plugins/midi.html#platypush.plugins.midi.MidiPlugin.send_message) action.
+You can also send raw MIDI messages through the [`send_message`](https://docs.platypush.tech/en/latest/platypush/plugins/midi.html#platypush.plugins.midi.MidiPlugin.send_message) action.
 
 You can also listen for MIDI events and run actions based on them by using the MIDI backend.
 
 # MQTT plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/mqtt.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/mqtt.html)
 
 [MQTT](http://mqtt.org/) is a message-queue based protocol to exchange messages across devices. MQTT implementations like Paho MQTT, Mosquitto and Adafruit IO are quite popular for communication across IoT devices. You can interact with an MQTT service through this plugin to build any arbitrary complex message-based logic across your Platypush devices. The asynchronous nature of MQTT makes it a better candidate over the HTTP plugin to deliver messages to other devices if you don't mind much about the response. An HTTP call to the Flask server to turn on the lights, for example, requires the sender to wrap the request into an HTTP message, the receiver to react immediately on that while the sender is synchrounously waiting for an answer, execute the light control action (which might take a while), and then wrap the response into an HTTP message back to the sender. Compare it instead with a message-queue based implementation, where you send the message to a queue where the receiver is listening and as soon as the receiver is available it will pick it up - no need for the sender to hang for the response. Also, the message queue doesn't require the receiver to be directly accessible (through IP/hostname and port) to the sender, as it happens in an HTTP interaction. The sender can send a message to the queue, hosted by an MQTT server, and as long as the receiver (or any receiver) is listening on the same queue, the message will be picked up.
 
@@ -774,7 +774,7 @@ You can (or should) of course also use the [MQTT backend](Backends#mqtt-backend)
 
 # Pushbullet plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/pushbullet.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/pushbullet.html)
 
 [Pushbullet](https://www.pushbullet.com/) is a quite cool piece of software to keep your devices in sync, exchange messages, synchronize clipboards and sms across devices, access remote files, and so on. You can install it as an Android or iPhone app, as a browser extension, or use it from your browser directly. It can be quite powerful if paired with Platypush - and it has the first backend I have developed as well. You can use the plugin in pair with the backend to do things like:
 
@@ -797,7 +797,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # Kafka plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/kafka.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/kafka.html)
 
 Use this plugin if you want to synchronize messages to your devices over a Kafka message instance. Some use cases:
 
@@ -826,7 +826,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # IFTTT plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/ifttt.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/ifttt.html)
 
 [IFTTT](https://ifttt.com) is a very versatile cloud service to automate tasks and trigger actions on particular events. IFTTT comes with some channels that may not be available on Platypush (e.g. trigger events on your Android or iOS device, send Telegram messages, create Trello tasks etc.), or you've been an IFTTT user already and you might want to integrate Platypush with your existing IFTTT configuration.
 
@@ -859,7 +859,7 @@ curl -XPOST -H 'Content-Type: application/json' \
 
 # Adafruit IO plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/adafruit.io.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/adafruit.io.html)
 
 [Adafruit IO](https://io.adafruit.com) is a message-based cloud storage for numerical values. You can use it to store reads from your sensors, see the values on the Adafruit dashboard wherever you are, trigger IFTTT rules if a value goes below or above a threshold and so on.
 
@@ -891,7 +891,7 @@ procedure.sync.OnSensorData:
 
 # Autoremote plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/autoremote.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/autoremote.html)
 
 [Tasker](https://tasker.joaoapps.com/) is a really powerful app for Android that allows you to automate everything on your system, create tasks and triggers to control app, settings, notifications and so on. Some of its features are quite similar to those offered by Platypush, but it runs on Android while Platypush will likely run on your favourite Linux-based computer or mini-computer :)
 
@@ -911,19 +911,19 @@ autoremote:
         Nexus5: AUTOREMOTE_KEY_3
 ```
 
-Note that you can install and configure AutoRemote on multiple Android devices and configure the Platypush plugin with their keys and a unique name in order to send messages to them. You can now use the [send_message](https://platypush.readthedocs.io/en/latest/platypush/plugins/autoremote.html#platypush.plugins.autoremote.AutoremotePlugin.send_message) and [send_notification](https://platypush.readthedocs.io/en/latest/platypush/plugins/autoremote.html#platypush.plugins.autoremote.AutoremotePlugin.send_notification) to respectively send messages and notifications to your device and build Tasker routines on them.
+Note that you can install and configure AutoRemote on multiple Android devices and configure the Platypush plugin with their keys and a unique name in order to send messages to them. You can now use the [send_message](https://docs.platypush.tech/en/latest/platypush/plugins/autoremote.html#platypush.plugins.autoremote.AutoremotePlugin.send_message) and [send_notification](https://docs.platypush.tech/en/latest/platypush/plugins/autoremote.html#platypush.plugins.autoremote.AutoremotePlugin.send_notification) to respectively send messages and notifications to your device and build Tasker routines on them.
 
 # Kodi plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/media.kodi.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/media.kodi.html)
 
 [Kodi](https://kodi.tv) is a popular media player and media center. It's compatible with plenty of devices and OSes (including Android, Linux, MacOS, Windows and several embedded players) and there are tons of add-ons available, for anything that goes from media library managemnt to subtitles to radio and tv channels to YouTube.
 
-Kodi also comes with a powerful API, and Platypush can leverage it by allowing you to control your player. You can for instance build a DIY remote control system for your media center by using any IR remote and any IR sensor to navigate the Kodi interface or control the playback status. Or create rules to automatically add to your library and start playing a torrent file when it's done downloading. The [plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/media.kodi.html) is quite rich and the available methods should mirror almost at 100% what is provided by the Kodi API.
+Kodi also comes with a powerful API, and Platypush can leverage it by allowing you to control your player. You can for instance build a DIY remote control system for your media center by using any IR remote and any IR sensor to navigate the Kodi interface or control the playback status. Or create rules to automatically add to your library and start playing a torrent file when it's done downloading. The [plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/media.kodi.html) is quite rich and the available methods should mirror almost at 100% what is provided by the Kodi API.
 
 # Torrent plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/torrent.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/torrent.html)
 
 You can use Platypush to search, download and manage torrents. Example configuration:
 
@@ -935,18 +935,18 @@ torrent:
         - 6891
 ```
 
-Refer to the [plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/torrent.html) for documentation on the available methods and their interface.
+Refer to the [plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/torrent.html) for documentation on the available methods and their interface.
 
-Note also that the `download` method will generate few [types of events](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html) and you can build triggers on those, for instance an event hook that automatically starts your favourite player when a movie has done downloading or a notification for the progress of your downloads synced to your mobile device.
+Note also that the `download` method will generate few [types of events](https://docs.platypush.tech/en/latest/platypush/events/torrent.html) and you can build triggers on those, for instance an event hook that automatically starts your favourite player when a movie has done downloading or a notification for the progress of your downloads synced to your mobile device.
 
-* [TorrentDownloadStartEvent](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadStartEvent) when a torrent starts downloading.
-* [TorrentSeedingStartEvent](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentSeedingStartEvent) when a torrent starts seeding.
-* [TorrentStateChangeEvent](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentStateChangeEvent) when a torrent status changes.
-* [TorrentDownloadProgressEvent](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadProgressEvent) when the download progress state of a torrent changes.
-* [TorrentDownloadStopEvent](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadStopEvent) when the download of a torrent stops.
-* [TorrentDownloadCompletedEvent](https://platypush.readthedocs.io/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadCompletedEvent) when a torrent download is complete.
+* [TorrentDownloadStartEvent](https://docs.platypush.tech/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadStartEvent) when a torrent starts downloading.
+* [TorrentSeedingStartEvent](https://docs.platypush.tech/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentSeedingStartEvent) when a torrent starts seeding.
+* [TorrentStateChangeEvent](https://docs.platypush.tech/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentStateChangeEvent) when a torrent status changes.
+* [TorrentDownloadProgressEvent](https://docs.platypush.tech/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadProgressEvent) when the download progress state of a torrent changes.
+* [TorrentDownloadStopEvent](https://docs.platypush.tech/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadStopEvent) when the download of a torrent stops.
+* [TorrentDownloadCompletedEvent](https://docs.platypush.tech/en/latest/platypush/events/torrent.html#platypush.message.event.torrent.TorrentDownloadCompletedEvent) when a torrent download is complete.
 
 # Weather plugin
 
-[Plugin reference](https://platypush.readthedocs.io/en/latest/platypush/plugins/weather.forecast.html)
+[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/weather.forecast.html)
 
