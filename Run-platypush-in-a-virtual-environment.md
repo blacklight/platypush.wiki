@@ -91,12 +91,12 @@ cat ~/.local/share/platypush/venv/<my-device>/var/log/stderr.log
 6. Stop a running instance:
 
 ```shell
-platydock stop my-device
+platyvenv stop my-device
 ```
 
 7. Remove an environment:
 
 ```shell
-platydock rm my-device
+platyvenv rm my-device
 ```
 
