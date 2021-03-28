@@ -361,16 +361,6 @@ curl -XPOST -H 'Content-Type: application/json' \
     http://hostname:8008/execute
 ```
 
-# Shell plugin
-
-[Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/shell.html)
-
-You can also run custom shell commands on the target machine through the `shell` plugin, that requires no configuration. Example of remote execution through the `pusher` script:
-
-```shell
-pusher --target hostname --action shell.exec --cmd "uname -a"
-```
-
 # HTTP requests plugin
 
 [Plugin reference](https://docs.platypush.tech/en/latest/platypush/plugins/http.request.html)

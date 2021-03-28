@@ -369,19 +369,8 @@ This would be a sample snippet for an Apache Kafka configuration:
 
 ```yaml
 backend.kafka:
-    pusher: True   # Default pusher backend
     server: server:9092  # Kafka server and port
     topic: platypush  # Topic prefix. Note: platypush will create a topic for each device named <topic>.<device_id>
-```
-
-Note: specifying `pusher: True` on a backend configuration means that that backend will be the default one used to deliver requests or events to other nodes through the `pusher` script, if no `--backend` option is passed.
-
-## Local backend configuration
-
-```yaml
-backend.local:
-    request_fifo: /tmp/platypush-requests.fifo
-    response_fifo: /tmp/platypush-responses.fifo
 ```
 
 ## Google Assistant configuration
@@ -456,4 +445,3 @@ Now you can take a more in-depth to look to the available:
 
 - [Plugins](plugins)
 - [Backends](backends)
-
