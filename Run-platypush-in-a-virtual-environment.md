@@ -5,7 +5,8 @@ You can run a Platypush instance in a [Python virtual environment](https://docs.
 * You can easily copy environments to other machines, as all the required dependencies and configuration for the application to run will all be inside of the `~/.local/share/platypush/<my-device>` folder
 * You can create multiple instances on the same machine and easily start, stop and remove them. Note however that this option will use more disk space compared to a system installation if you decide to use virtual environments: each environment will install its own set of dependencies instead of relying on those available on the system.
 
-The project comes with `platyvenv`, that will be installed in your prefix upon Platypush installation. You can use it to build, remove, start, stop and list Platypush virtual environments.
+The project comes with `platyvenv`, a script that should be installed in your bin path upon Platypush installation.
+You can use it to build, remove, start, stop and list Platypush virtual environments.
 Note that both `python-venv` and `platypush` need to be installed on your host system for these steps to work.
 
 Example:
@@ -17,12 +18,10 @@ device_id:
     my-device
 
 logging:
-    # Log to stdout/stderr, platyvenv will redirect the messages to
-    # ~/.local/share/platypush/venv/<my-device>/var/log
     level: INFO
 
 main.db:
-    engine: sqlite:////home/user/.local/share/platypush/venv/<your_image>/usr/share/db/platypush.db
+    engine: sqlite:////home/user/.local/share/platypush/venv/my-device/usr/share/db/platypush.db
 
 backend.pushbullet:
     token: YOUR_TOKEN
@@ -73,19 +72,14 @@ Note that `platyvenv` will inspect your configuration file, automatically identi
 platyvenv start my-device
 ```
 
+The output of the Platypush service is printed on the terminal.
+
 4. After it's started up, if everything went smooth, you should already be able to send messages to the new environment over the available exposed service. For example, over JSON-RPC:
 
 ```shell
 curl -XPOST -H 'Content-Type: application/json' \
     -d '{"type":"request", "action":"shell.exec", "args": {"cmd":"hostname"}}' \
     http://localhost:8008/execute | jq
-```
-
-You can also easily inspect the application logs:
-
-```shell
-cat ~/.local/share/platypush/venv/<my-device>/var/log/stdout.log
-cat ~/.local/share/platypush/venv/<my-device>/var/log/stderr.log
 ```
 
 6. Stop a running instance:
@@ -99,4 +93,3 @@ platyvenv stop my-device
 ```shell
 platyvenv rm my-device
 ```
-

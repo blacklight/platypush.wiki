@@ -58,7 +58,52 @@ python setup.py build install
 
 ### Extra dependencies
 
-There are two advised ways to install extra dependencies for the plugins you want to run.
+There are four possible ways to install extra dependencies for the plugins and backend that you want to run on your
+instance.
+
+#### `platyvenv` and `platydock`
+
+Upon installation, Platypush provides two utilities (`platyvenv` and `platydock`) that allow you to easily create
+respectively a virtual environment or a Docker image for your Platypush application from a `config.yaml`.
+
+Write your `config.yaml` file, including all the plugins and backends that you want to enable. You can also include
+external YAML files through the `include` directive (as long as they are in the same folder as your `config.yaml`),
+and also custom Python scripts in the `scripts` directory.
+
+Make sure to define a `device_id` field in your `config.yaml`. It defines the name that `platyvenv`/`platydock` use to
+identify and manage the service.
+
+##### Building the environment/image
+
+```shell
+platyvenv build -c /path/to/your/config.yaml
+# or
+platydock build -c /path/to/your/config.yaml
+```
+
+##### Starting the environment/image
+
+```shell
+platyvenv start <device_id>
+# or
+platydock start <device_id>
+```
+
+##### Stopping the environment/image
+
+```shell
+platyvenv stop <device_id>
+# or
+platydock stop <device_id>
+```
+
+##### Removing the environment/image
+
+```shell
+platyvenv rm <device_id>
+# or
+platydock rm <device_id>
+```
 
 #### `pip` extras
 
@@ -70,22 +115,23 @@ pip install "platypush[http]"
 
 You can check the supported extras in the [`setup.py` file](https://github.com/BlackLight/platypush/blob/master/setup.py#L145). Installation of comma-separated lists of extras is also supported.
 
-#### `requirements.txt`
+#### Plugins/backends documentation
 
-Alternatively, check [`requirements.txt`](https://github.com/BlackLight/platypush/blob/master/requirements.txt) for any extra dependencies you may want to install depending on your configuration. Uncomment the lines associated to the dependencies required by the integrations that you want to run and run:
-
-```shell
-pip install -r requirements.txt
-```
+The [official documentation](https://docs.platypush.tech) provides manual installation steps for all the supported
+extensions.
 
 ### Configuration
-Copy the [example `config.yaml`](https://github.com/BlackLight/platypush/blob/master/examples/conf/config.yaml) to `/etc/platypush/config.yaml` (global installation, discouraged) or `~/.config/platypush/config/config.yaml` (user installation, recommended). Explore it to get a grasp of the basic components of platypush and their configuration and change it according to your needs.
 
-### Startup
+Copy the [example `config.yaml`](https://github.com/BlackLight/platypush/blob/master/examples/conf/config.yaml) to
+`/etc/platypush/config.yaml` (global installation, discouraged) or `~/.config/platypush/config/config.yaml`
+(user installation, recommended).
+
+Explore it to get a grasp of the basic components of Platypush and their configuration and change it according to your needs.
+
+### Start up
 
 After configuring the server, start it by simply running `platypush`, `python -m platypush`. You can also a systemd service by copying the [example `platypush.service`](https://github.com/BlackLight/platypush/blob/master/examples/systemd/platypush.service) to either `/usr/lib/systemd/user/platypush.service` (global installation) or `~/.config/systemd/user/platypush.service` (user installation).
 
 **NOTE**: Platypush is only compatible with Python 3 and higher.
 
 After installing the application, you're ready to [start configuring it](quickstart) according to your needs.
-
