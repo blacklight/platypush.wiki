@@ -33,3 +33,30 @@ class VoicemailBackend(Backend)
             msg = self.voicemail.poll()
             self.on_message(msg)
 ```
+
+8. Add a `manifest.yaml` file to the same folder. Example template:
+
+```yaml
+manifest:
+  type: backend
+  package: platypush.backend.voicemail
+
+  # Events launched by the extension
+  events:
+    platypush.message.event.voicemail.OnVoicemailMessage: When a message is received
+
+  # Installation requirements
+  install:
+    # List of system-wide requirements on Debian/Ubuntu and derived
+    apt:
+      - sudo
+    # List of system-wide requirements on Arch Linux and derived
+    pacman:
+      - sudo
+    # List of pip dependencies
+    pip:
+      - requests
+    # Extra commands to run after the dependencies are installed
+    exec:
+      - sudo systemctl enable my-service
+```
