@@ -1,137 +1,100 @@
-Platypush
-=========
+# Home
 
-* [Architecture](#architecture)
-* [Installation](#installation)
-* [Quickstart](quickstart)
-* [Plugins](plugins)
-* [Backends](backends)
-* [Run Platypush in a virtual environment](run-platypush-in-a-virtual-environment)
-* [Run Platypush in a container](run-platypush-in-a-container)
-* [Writing your plugins](writing-your-own-plugins)
-* [Writing your backends](writing-your-own-backends)
+- [Quickstart](Quickstart)
+- [Installation](Installation)
+- [Plugins installation](Plugins-installation)
+- [APIs](APIs)
+- [Variables](Variables)
+- [Entities](Entities)
+- [Configuration](Configuration)
+- [A full configuration example](A-full-configuration-example)
+- [The Web interface](The-Web-interface)
 
-# Architecture
+Platypush is a general-purpose and extensible platform for automation across
+multiple services and devices with [hundreds of supported
+integrations](https://docs.platypush.tech/plugins.html).
 
-The base components are:
+It enables users to create their own self-hosted pieces of automation based on
+events (*if this happens then do that*)
+and it provides a comprehensive and customizable user interface that collects
+everything you need to visualize and control under one roof.
 
-* __Messages__: _requests_, _responses_ or _events_. The main difference between a request and an event is that the former specifies an explicit action to be executed through a _plugin_ (and the sender will usually wait for a _response_), while an event only notifies that something happened on a connected data source and can either be ignored or trigger some custom actions specified in the configuration.
+It borrows concepts from [IFTTT](https://ifttt.com),
+[Tasker](https://tasker.joaoapps.com/) and [Home
+Assistant](https://www.home-assistant.io/) to provide an environment where the
+user can easily connect things together. It focuses on an automation-as-code
+and API-first approach, offering power users great flexibility in customizing
+their routines.
 
-* The __Bus__: An internal queue where all the other components exchange messages.
+It's built with compatibility and flexibility in mind, and it can easily run on
+any device that can run a Python interpreter - from a Raspberry Pi, to an old
+smartphone, to a beefy server.
 
-* __Backends__: Components that poll other data sources (a local queue, a remote websocket, a Kafka instance, or even a vocal assistant, a programmable button or a sensor) and post either requests or events on the bus when something happens on the data source. Some of them can have a full-duplex integration with the bus, i.e. post requests and events on the bus as they come and deliver responses from the bus back to the sender (examples: PushBullet, Apache Kafka, HTTP services, sockets), while some are pure data sources that will only post events on the bus (examples: sensors, buttons, vocal assistants). Check [our documentation](https://docs.platypush.tech/en/latest/backends.html) for a complete reference of the available backends.
+## Core concepts
 
-* __Plugins__: Configurable components which expose _actions_ that can be triggered by requests or events. Examples: smart lights, music controls, YouTube or torrentcast features, text-to-speech, generic shell commands, etc.). They would usually deliver output and errors as responses on the bus. Check [our documentation](https://docs.platypush.tech/en/latest/plugins.html) for a complete reference of the available plugins.
+The foundations of Platypush rest on a few simple building blocks that offer
+great versatility to build arbitrarily complex automation routines:
 
-* __Procedures__: Pre-configured lists of actions that can be triggered by requests or events.
+- 🧩 **Plugins**. Plugins are the bread-and-butter of the platform. Each plugin
+  exposes an API to interact with an integration - there are plugins for media
+  players and devices, calendars, sensors, voice assistants, smart devices,
+  cloud services, and so on.
 
-* Event __Hooks__: Pre-configured actions that will be executed when certain events are processed. They include:
-    * A _condition_, which can be fuzzly compared against an event. The matching logic will also return a _match score_ if the condition is met. The score is a function of the number of atomic matches (string tokens, scalars, key-values etc.) in the condition that are satisfied by a certain event. If multiple hooks are satisfied by a certain event, the algorithm will only run the ones with the highest score.
-    * One or more _actions_ to be executed in case of event match (e.g. "turn on the lights", "send a Messenger message to my s.o.", "turn on the heating", "play the radio" etc.)
+  - ⏻ **Actions**. These are the methods of a plugin transparently exposed to the
+    user over a simple JSON RPC API, and they are always expressed in the
+    format `<plugin_name>.<action_name>`. For instance,
+    [`light.hue.on`](https://docs.platypush.tech/platypush/plugins/light.hue.html#platypush.plugins.light.hue.LightHuePlugin.on)
+    can be used to turn on Philips Hue-compatible lights,
+    [`media.vlc.play`](https://docs.platypush.tech/platypush/plugins/media.vlc.html#platypush.plugins.media.vlc.MediaVlcPlugin.play)
+    to play some media on a VLC player, etc.
 
-Check [our documentation](https://docs.platypush.tech/en/latest/events.html) for a complete reference of the available events.
+  - ⚙️ **Backends**. These are special integrations whose main purpose is to
+    deliver messages to the main application. The principal one is the
+    [`http` backend](https://docs.platypush.tech/platypush/backend/http.html),
+    which exposes the HTTP and WebSocket APIs, serves the main UI and is used
+    by several integrations to provide additional services. A [`nodered`
+    backend](https://docs.platypush.tech/platypush/backend/nodered.html) is
+    also available to expose a Platypush action component to a Node-RED
+    instance, as well as an internal [`redis`
+    backend](https://docs.platypush.tech/platypush/backend/redis.html) and an
+    (insecure) [`tcp`
+    backend](https://docs.platypush.tech/platypush/backend/tcp.html) to receive
+    raw messages.
 
-# Installation
+- 📧 **Events**. Plugins emit _events_ whenever some particular conditions happen
+  for example, a [new media track is
+  played](https://docs.platypush.tech/platypush/events/media.html#platypush.message.event.media.MediaPlayEvent),
+  a [voice assistant conversation has
+  started](https://docs.platypush.tech/platypush/events/assistant.html#platypush.message.event.assistant.ConversationStartEvent),
+  and so on.
 
-First install Redis, as it's used as a bus for delivering messages to platypush. On Debian/Ubuntu for example:
+  - 🪝 **Hooks**. Users can define custom callbacks on events in the form of
+    *hooks*. Hooks can contain lists of actions to execute when a certain event
+    matches the hook *condition*, or any kind of custom logic - for example,
+    *send a notification on my phone when the presence sensor in my garage goes
+    on*, or *use a TTS plugin to process the digest of the latest RSS feeds if
+    I tell the voice assistant "play the news"*. Event hooks can be expressed
+    either in YAML format or as Python runtime scripts.
 
-```shell
-apt-get install redis-server
-# Start and enable the service
-systemctl start redis.service
-systemctl enable redis.service
-```
+- 📜 **Procedures**. Procedures are custom snippets of logic that can be invoked
+  using the Platypush API. For example, you can define an `at_home` procedure
+  that will be executed when you arrive home, which turns on the lights, plays
+  the music, sets the thermostat temperature etc., and then call it using the
+  Platypush API from any device. Like event hooks, procedures can be defined
+  both in YAML format (good if you just want to execute lists of actions
+  without much added logic), or as Python scripts.
 
-Then install platypush:
+  - 🕗 **Cronjobs**. Cronjobs are special procedures that can be executed either
+    at regular intervals (the [UNIX cron
+    syntax](https://linuxhandbook.com/crontab/) is supported), or at a specific
+    time (one-shot). Just like procedures, they can be defined either in YAML or
+    as Python scripts.
 
-```shell
-pip install platypush
-```
-
-### Manual Installation
-
-```shell
-git clone https://github.com/BlackLight/platypush
-cd platypush
-python setup.py build install
-```
-
-### Extra dependencies
-
-There are four possible ways to install extra dependencies for the plugins and backend that you want to run on your
-instance.
-
-#### `platyvenv` and `platydock`
-
-Upon installation, Platypush provides two utilities (`platyvenv` and `platydock`) that allow you to easily create
-respectively a virtual environment or a Docker image for your Platypush application from a `config.yaml`.
-
-Write your `config.yaml` file, including all the plugins and backends that you want to enable. You can also include
-external YAML files through the `include` directive (as long as they are in the same folder as your `config.yaml`),
-and also custom Python scripts in the `scripts` directory.
-
-Make sure to define a `device_id` field in your `config.yaml`. It defines the name that `platyvenv`/`platydock` use to
-identify and manage the service.
-
-##### Building the environment/image
-
-```shell
-platyvenv build -c /path/to/your/config.yaml
-# or
-platydock build -c /path/to/your/config.yaml
-```
-
-##### Starting the environment/image
-
-```shell
-platyvenv start <device_id>
-# or
-platydock start <device_id>
-```
-
-##### Stopping the environment/image
-
-```shell
-platyvenv stop <device_id>
-# or
-platydock stop <device_id>
-```
-
-##### Removing the environment/image
-
-```shell
-platyvenv rm <device_id>
-# or
-platydock rm <device_id>
-```
-
-#### `pip` extras
-
-You can easily install the optional dependencies for the extra plugins you want to use by using the [PEP-508 extras syntax](https://www.python.org/dev/peps/pep-0508/#extras). For example, if you want to run the [HTTP server](https://docs.platypush.tech/en/latest/platypush/backend/http.html) then you can install it through:
-
-```shell
-pip install "platypush[http]"
-```
-
-You can check the supported extras in the [`setup.py` file](https://github.com/BlackLight/platypush/blob/master/setup.py#L145). Installation of comma-separated lists of extras is also supported.
-
-#### Plugins/backends documentation
-
-The [official documentation](https://docs.platypush.tech) provides manual installation steps for all the supported
-extensions.
-
-### Configuration
-
-Copy the [example `config.yaml`](https://github.com/BlackLight/platypush/blob/master/examples/conf/config.yaml) to
-`/etc/platypush/config.yaml` (global installation, discouraged) or `~/.config/platypush/config/config.yaml`
-(user installation, recommended).
-
-Explore it to get a grasp of the basic components of Platypush and their configuration and change it according to your needs.
-
-### Start up
-
-After configuring the server, start it by simply running `platypush`, `python -m platypush`. You can also a systemd service by copying the [example `platypush.service`](https://github.com/BlackLight/platypush/blob/master/examples/systemd/platypush.service) to either `/usr/lib/systemd/user/platypush.service` (global installation) or `~/.config/systemd/user/platypush.service` (user installation).
-
-**NOTE**: Platypush is only compatible with Python 3 and higher.
-
-After installing the application, you're ready to [start configuring it](quickstart) according to your needs.
+- 💡 **Entities**. Some plugins expose generic _entities_ - such a lights,
+  sensors, media players, switches, voice assistants etc. These entities can be
+  controlled through [the same generic
+  APIs](https://docs.platypush.tech/platypush/plugins/entities.html), emit [the
+  same types of
+  events](https://docs.platypush.tech/platypush/events/entities.html), can
+  be controlled from the same Web view or dashboard, and their state is
+  persisted across runs.
